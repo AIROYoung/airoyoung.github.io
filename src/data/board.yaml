@@ -1,17 +1,18 @@
 # The boards of AIROYoung, the current one first, and the founders of the chapter.
 # To start a new board, copy the first block, change the years and the people, and leave the
 # old one below: the page shows the first block as the current board, the others as past boards.
+# scholar: the address of the Google Scholar profile, shown on the cards of the current board; leave it out if there is none.
 intro: >-
   AIROYoung is run by a board of early-career researchers: two coordinators, a treasurer, two social media managers and
   a web curator.
 boards:
   - years: 2024–2027
     members:
-      - { name: Matteo Cosmi, affiliation: University of Luxembourg, role: Coordinator, photo: /assets/images/board/matteo-cosmi.webp }
-      - { name: Andrea Mancuso, affiliation: University of Naples Federico II, role: Coordinator, photo: /assets/images/board/andrea-mancuso.webp }
-      - { name: Martina Doneda, affiliation: University of Bergamo, role: Treasurer, photo: /assets/images/board/martina-doneda.webp }
+      - { name: Matteo Cosmi, affiliation: University of Luxembourg, role: Coordinator, photo: /assets/images/board/matteo-cosmi.webp, scholar: 'https://scholar.google.com/citations?user=fir2UTkAAAAJ' }
+      - { name: Andrea Mancuso, affiliation: University of Naples Federico II, role: Coordinator, photo: /assets/images/board/andrea-mancuso.webp, scholar: 'https://scholar.google.com/citations?user=yb3uVecAAAAJ' }
+      - { name: Martina Doneda, affiliation: University of Bergamo, role: Treasurer, photo: /assets/images/board/martina-doneda.webp, scholar: 'https://scholar.google.com/citations?user=sbnofjMAAAAJ' }
       - { name: Sara Stoia, affiliation: University of Calabria, role: Social Media Manager, photo: /assets/images/board/sara-stoia.webp }
-      - { name: Marta Leonina Tessitore, affiliation: Roma Tre University, role: Social Media Manager, photo: /assets/images/board/marta-leonina-tessitore.webp }
+      - { name: Marta Leonina Tessitore, affiliation: Roma Tre University, role: Social Media Manager, photo: /assets/images/board/marta-leonina-tessitore.webp, scholar: 'https://scholar.google.com/citations?user=-JXR49QAAAAJ' }
       - { name: Alessandro Druetto, affiliation: University of Turin, role: Web Curator, photo: /assets/images/board/alessandro-druetto.webp }
   - years: 2021–2024
     members:

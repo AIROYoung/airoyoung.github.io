@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Face from '../components/Face.astro';
+import Icon from '../components/Icon.astro';
 import { board, site, url } from '../lib/data';
 
 const [current, ...past] = board.boards;
@@ -24,6 +25,7 @@ const [current, ...past] = board.boards;
           <div class="person-name">{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}</div>
           {m.role && <div class="person-role">{m.role}</div>}
           {m.affiliation && <div class="person-aff">{m.affiliation}</div>}
+          {m.scholar && <a class="person-link" href={m.scholar} rel="noopener" aria-label={`Google Scholar profile of ${m.name}`}><Icon name="scholar" />Google Scholar</a>}
         </article>
       ))}
     </div>

@@ -30,6 +30,7 @@ export interface Person {
   slides?: { label: string; href: string }[];
   note?: string;
   role?: string;
+  scholar?: string; // address of the Google Scholar profile (board)
 }
 export interface Logo {
   src: string;
@@ -183,6 +184,10 @@ export const board = read(boardSrc, 'board.yaml') as {
   boards: { years: string; members: Person[] }[];
   founders: Person[];
 };
+for (const p of [...board.boards.flatMap((b) => b.members), ...board.founders]) {
+  check('board.yaml', p.name, p, ['name']);
+  if (p.scholar && !/^https:\/\/scholar\.google\.[a-z.]+\/citations\?(.*&)?user=[\w-]{12}(&|$)/.test(p.scholar)) throw new Error(`src/data/board.yaml: "scholar" of "${p.name}" must be the address of the profile, like https://scholar.google.com/citations?user=yb3uVecAAAAJ, not "${p.scholar}"`);
+}
 export const news = (read(newsSrc, 'news.yaml') as NewsItem[]).map((n) => { check('news.yaml', n.title, n, ['date', 'title', 'text'], ['date']); return n; }).sort((a, b) => b.date.localeCompare(a.date));
 /** Upcoming conferences first (the next one on top), then the past ones, most recent first. */
 export const conferences = (read(conferencesSrc, 'conferences.yaml') as Omit<Conference, 'upcoming'>[])
