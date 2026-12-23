@@ -1,0 +1,36 @@
+# The boards of AIROYoung, the current one first, and the founders of the chapter.
+# To start a new board, copy the first block, change the years and the people, and leave the
+# old one below: the page shows the first block as the current board, the others as past boards.
+intro: >-
+  AIROYoung is run by a board of early-career researchers: two coordinators, a treasurer, two social media managers and
+  a web curator.
+boards:
+  - years: 2024–2027
+    members:
+      - { name: Matteo Cosmi, affiliation: University of Luxembourg, role: Coordinator, photo: /assets/images/board/matteo-cosmi.webp }
+      - { name: Andrea Mancuso, affiliation: University of Naples Federico II, role: Coordinator, photo: /assets/images/board/andrea-mancuso.webp }
+      - { name: Martina Doneda, affiliation: University of Bergamo, role: Treasurer, photo: /assets/images/board/martina-doneda.webp }
+      - { name: Sara Stoia, affiliation: University of Calabria, role: Social Media Manager, photo: /assets/images/board/sara-stoia.webp }
+      - { name: Marta Leonina Tessitore, affiliation: Roma Tre University, role: Social Media Manager, photo: /assets/images/board/marta-leonina-tessitore.webp }
+      - { name: Alessandro Druetto, affiliation: University of Turin, role: Web Curator, photo: /assets/images/board/alessandro-druetto.webp }
+  - years: 2021–2024
+    members:
+      - { name: Lorenzo Peirano, role: Coordinator, photo: /assets/images/board/lorenzo-peirano.webp }
+      - { name: Alice Raffaele, role: Coordinator, photo: /assets/images/board/alice-raffaele.webp }
+      - { name: Veronica Dal Sasso, role: Treasurer, photo: /assets/images/board/veronica-dal-sasso.webp }
+      - { name: Serena Fugaro, role: Social Media Manager, photo: /assets/images/board/serena-fugaro.webp }
+      - { name: Giusy Macrina, role: Social Media Manager, photo: /assets/images/board/giusy-macrina.webp }
+      - { name: Michele Barbato, role: Web Curator, photo: /assets/images/board/michele-barbato.webp }
+  - years: 2018–2021
+    members:
+      - { name: Lavinia Amorosi, role: Coordinator, photo: /assets/images/board/lavinia-amorosi.webp }
+      - { name: Martina Fischetti, role: Coordinator, photo: /assets/images/board/martina-fischetti.webp }
+      - { name: Valentina Morandi, role: Treasurer, photo: /assets/images/board/valentina-morandi.webp }
+      - { name: Serena Fugaro, role: Social Media Manager, photo: /assets/images/board/serena-fugaro.webp }
+      - { name: Alice Raffaele, role: Social Media Manager, photo: /assets/images/board/alice-raffaele.webp }
+
+founders:
+  - { name: Alberto Santini, photo: /assets/images/board/alberto-santini.webp }
+  - { name: Lavinia Amorosi, photo: /assets/images/board/lavinia-amorosi.webp }
+  - { name: Martina Fischetti, photo: /assets/images/board/martina-fischetti.webp }
+  - { name: Veronica Dal Sasso, photo: /assets/images/board/veronica-dal-sasso.webp }

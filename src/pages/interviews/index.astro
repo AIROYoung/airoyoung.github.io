@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/data';
+const files = import.meta.glob<{ frontmatter: Record<string, any> }>('../../content/interviews/*.md', { eager: true });
+const list = Object.entries(files)
+  .map(([p, m]) => ({ slug: p.split('/').pop()!.replace('.md', ''), ...m.frontmatter }) as Record<string, any>)
+  .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+---
+<Base title="Interviews" description="Interviews with companies and young researchers in Operations Research who met through the AIROYoung network.">
+  <header class="page-head">
+    <p class="eyebrow">Interviews</p>
+    <h1>Learn from OR researchers and companies</h1>
+    <p>
+      Our website helps companies and universities to share their <a href={url('opportunities/')}>open positions</a>, and young
+      researchers to find the next one. What difference can it make? Here are the stories of young researchers and
+      companies who met each other through our network.
+    </p>
+  </header>
+  <div class="grid-2">
+    {list.map((i) => (
+      <a class="card interview-card" href={url(`interviews/${i.slug}/`)}>
+        <span class="kicker">{i.kind} · {String(i.date).slice(0, 4)}</span>
+        <h2>{i.title}</h2>
+        <p>{i.summary}</p>
+        <span class="more">Read the interview&nbsp;→</span>
+      </a>
+    ))}
+  </div>
+</Base>

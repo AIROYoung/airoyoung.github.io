@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, inlineMd } from '../../lib/data';
+const files = import.meta.glob<{ frontmatter: Record<string, any>; Content: any }>('../../content/interviews/*.md', { eager: true });
+export function getStaticPaths() {
+  const all = import.meta.glob('../../content/interviews/*.md', { eager: true });
+  return Object.keys(all).map((p) => ({ params: { slug: p.split('/').pop()!.replace('.md', '') } }));
+}
+const { frontmatter: f, Content } = files[`../../content/interviews/${Astro.params.slug}.md`];
+---
+<Base title={f.title} description={f.summary} image={f.image}>
+  <article class="article interview">
+    <header class="page-head">
+      <p class="crumbs-plain"><a href={url('interviews/')}>Interviews</a> / {f.kind}</p>
+      <h1>{f.title}</h1>
+      <p set:html={inlineMd(f.intro)} />
+      <p class="byline">By {f.authors}, {String(f.date).slice(0, 4)}</p>
+    </header>
+    <figure class="wide-figure quote"><img src={url(f.image)} alt={f.image_alt} width="1200" height="400" /></figure>
+    <div class="prose"><Content /></div>
+    {f.logo && <p class="interview-logo"><img src={url(f.logo)} alt={f.logo_alt} loading="lazy" /></p>}
+  </article>
+</Base>

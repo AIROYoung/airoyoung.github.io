@@ -1,0 +1,912 @@
+# All the AIROYoung workshops, the most recent first. Every edition has its page, a card in the
+# list and a place on the map of Italy; the site knows by itself which one is the next.
+#
+# New edition: copy the first block (the latest edition), paste it above and change it. The fields:
+#   id          address of the page, city-year: /workshops/salerno-2027/
+#   region      in English, as on the map: Abruzzo, Aosta Valley, Apulia, Basilicata, Calabria, Campania,
+#               Emilia-Romagna, Friuli-Venezia Giulia, Lazio, Liguria, Lombardy, Marche, Molise, Piedmont,
+#               Sardinia, Sicily, Trentino-Alto Adige, Tuscany, Umbria, Veneto
+#   lat, lon    position on the map (right click on Google Maps)
+#   logo        file in public/assets/images/workshops/; logo_bg is the colour behind it (white if missing),
+#               logo_full: true lets a photo fill the whole cover, cover is another picture for the cards
+#   actions     buttons of the next edition; each one disappears after its `until` date
+#   key_dates   the ones with `closes: true` are deadlines and get a countdown; `main` is the workshop itself
+#   practical   cards with the information for participants
+# Everything that is missing is simply not shown.
+
+- id: salerno-2027
+  number: 11
+  title: 11th AIROYoung Workshop
+  theme: Cybersecurity, Disinformation Mitigation and Emerging Challenges in Operations Research
+  city: Salerno
+  region: Campania
+  lat: 40.6785
+  lon: 14.7561
+  start: '2027-02-22'
+  end: '2027-02-24'
+  host: University of Salerno
+  venue: Salone dei Marmi, Palazzo di Città, Salerno
+  logo: /assets/images/workshops/salerno-2027-logo.webp
+  logo_bg: '#fdf8ee'
+  summary: >-
+    The eleventh workshop will be held in the Salone dei Marmi of Palazzo di Città, in the centre of Salerno. It focuses
+    on cybersecurity and disinformation mitigation, and accepts contributions from all areas of Operations Research
+    and Decision and Data Science.
+  website: https://airoyoungworkshop2027.github.io/ayw27/
+  actions:
+    - label: Submit an abstract
+      href: https://forms.gle/CWZG6PKbLvuACqmc8
+      until: '2026-12-30'
+    - label: Register
+      href: https://forms.gle/2BKVx5uDRLg9pGeJ6
+      until: '2027-02-08'
+  key_dates:
+    - {when: 9 Nov, title: Registration and abstract submission open, iso: '2026-11-09'}
+    - {when: 30 Dec, title: Abstract submission deadline, iso: '2026-12-30', closes: true}
+    - {when: 11 Jan, title: Notification of acceptance and of the grants, iso: '2027-01-11'}
+    - {when: 2 Feb, title: 'Speaker confirmation, and proof of travel for the grants', iso: '2027-02-02', closes: true}
+    - {when: 8 Feb, title: Registration deadline, iso: '2027-02-08', closes: true}
+    - {when: 22–24 Feb, title: Workshop in Salerno, iso: '2027-02-22', main: true}
+  practical:
+    - icon: check
+      title: Registration
+      text: >-
+        Free of charge, open until 8 February 2027. Fill in the [registration form](https://forms.gle/2BKVx5uDRLg9pGeJ6):
+        you can register first and send the abstract later, by 30 December 2026.
+    - icon: file
+      title: Abstract
+      text: >-
+        One page at most, references included, with the [LaTeX template](https://airoyoungworkshop2027.github.io/ayw27/files/11AYW-abstract-template.zip).
+        Submissions, PDF and source files together, close on 30 December 2026; the form asks for a Google account. At most
+        one presentation per participant.
+    - icon: handshake
+      title: Accommodation grants
+      text: >-
+        10 grants for participants selected to give a presentation, on a first-come, first-served basis. State your
+        interest when you register. Whoever receives one is then asked for proof of AIRO membership (or to
+        [join AIRO](https://www.airo.org/en/become-an-airo-member/)) and of the travel arrangements.
+    - icon: trophy
+      title: Best presentation
+      text: The best presentation will receive € 500, sponsored by Optit.
+    - icon: spark
+      title: Topics
+      text: >-
+        Network design, resource allocation, interdiction, information diffusion, influence limitation, decision-making
+        under uncertainty, and all the other areas of Operations Research and Decision and Data Science.
+    - icon: users
+      title: Social programme
+      text: Social activities, and a social dinner on 23 February, free of charge for all participants.
+    - icon: pin
+      title: Getting there
+      text: >-
+        By train, direct high-speed services from Milan, Bologna, Florence, Rome and Naples. By air, Salerno Costa
+        d’Amalfi e del Cilento, linked to the railway station by the Salerno Airlink, or Naples Capodichino.
+    - icon: email
+      title: Questions
+      text: >-
+        Write to the organisers at [airoyoungworkshop2027@gmail.com](mailto:airoyoungworkshop2027@gmail.com).
+  plenaries:
+    - name: Claudia Archetti
+      affiliation: University of Brescia
+      website: https://www.unibs.it/it/ugov/person/3039
+    - name: Francisco Saldanha da Gama
+      affiliation: Sheffield University Management School
+      website: https://sheffield.ac.uk/management/people/academic-staff/omds/francisco-saldanha-da-gama
+    - name: Juan-José Salazar-González
+      affiliation: Universidad de La Laguna
+      website: https://portalciencia.ull.es/investigadores/81268/detalle
+  committees:
+    - name: Organising and scientific committee
+      members:
+        - {name: Martina Cerulli, role: chair, affiliation: University of Salerno}
+        - {name: Carmine Sorgente, role: chair, affiliation: University of Salerno}
+        - {name: Chiara De Simone, affiliation: University of Salerno}
+        - {name: Teresa Elia, affiliation: University of Salerno}
+        - {name: Antonio Guerriero, affiliation: University of Salerno}
+        - {name: Gabriele Murano, affiliation: University of Salerno}
+        - {name: Raffaella Rinaldi, affiliation: University of Salerno}
+        - {name: Roberto Tufano, affiliation: University of Salerno}
+        - {name: Francesco Giuseppe Zammarrelli, affiliation: University of Salerno}
+  documents:
+    - label: Abstract template, LaTeX (ZIP)
+      href: https://airoyoungworkshop2027.github.io/ayw27/files/11AYW-abstract-template.zip
+  sponsors:
+    - Comune di Salerno
+    - AIRO
+    - Department of Mathematics, University of Salerno
+    - Department of Computer Science, University of Salerno
+    - Hexaly
+    - Optit
+    - Cargoful
+    - Nexsoft
+    - Fondazione LINKS
+
+- id: padua-2026
+  number: 10
+  title: 10th AIROYoung Workshop
+  theme: Optimization between determinism and uncertainty
+  city: Padua
+  region: Veneto
+  lat: 45.4111
+  lon: 11.8944
+  start: '2026-02-10'
+  end: '2026-02-13'
+  host: University of Padua
+  venue: PSICO3 building, University of Padua
+  logo: /assets/images/workshops/padua-2026-logo.webp
+  summary: >-
+    The tenth workshop was held at the University of Padua, after a one-day PhD School. It brought together 122 participants
+    for four plenary lectures, 58 talks and a roundtable on ten years of AIROYoung.
+  website: https://ayw2026.github.io/
+  facts:
+    - 122 participants, 78% from Italy and 22% from abroad; 93 people attended the PhD School
+    - 58 talks in 18 sessions, and 5 talks by the sponsors
+    - Free of charge, with 18 accommodation grants
+    - >-
+      Optit Best Presentation Award to Alice Daldossi (University of Turin), with honourable mentions to Leena Aizdi,
+      Fabio Ciccarelli, Arianna Freda and Serena Fugaro
+    - A roundtable with the founders and the former boards of AIROYoung
+    - Guided tour of Palazzo Bo, and social dinner
+  plenaries:
+    - name: Wolfram Wiesemann
+      affiliation: Imperial College Business School
+      title: Large-Scale and Data-Driven Markov Decision Processes
+      slides:
+        - label: Slides
+          href: https://ayw2026.github.io/files/PlenaryTalks/WiesemannWolfram-RobustMDPs.pdf
+    - name: Stefan Røpke
+      affiliation: Technical University of Denmark
+      title: Vehicle Routing Problems
+      slides:
+        - label: Slides
+          href: https://ayw2026.github.io/files/PlenaryTalks/R%C3%B8pkeStefan-VRPs.pdf
+    - name: Martine Labbé
+      affiliation: Université Libre de Bruxelles
+      title: >-
+        Multidimensional Disjunctive Inequalities for Linear Chance-Constrained Problems with Finite Support
+      slides:
+        - label: Slides
+          href: https://ayw2026.github.io/files/PlenaryTalks/Labb%C3%A9Martine-CC-MILPs.pdf
+    - name: Hande Yaman Paternotte
+      affiliation: KU Leuven
+      title: Partitioning a Graph into Connected Components
+      slides:
+        - label: Slides
+          href: https://ayw2026.github.io/files/PlenaryTalks/YamanPaternotteHande-GraphPartitioning.pdf
+  joint:
+    title: PhD School
+    short: PhD School
+    start: '2026-02-09'
+    end: '2026-02-09'
+    topic: >-
+      One day on branch-and-bound, cutting planes, Benders decomposition, bilevel optimization, the Frank–Wolfe method,
+      design of experiments and benchmarking.
+    lecturers:
+      - name: Matteo Fischetti
+        affiliation: University of Padua
+        title: Benders and Bilevel Optimization
+        slides:
+          - label: Slides, part 1
+            href: https://ayw2026.github.io/files/PhDSchool/10AYW-PhDSchool-FischettiMatteo-Part1-BC-Benders.pdf
+          - label: Slides, part 2
+            href: >-
+              https://ayw2026.github.io/files/PhDSchool/10AYW-PhDSchool-FischettiMatteo-Part2-IC-BilevelOptimization.pdf
+      - name: Marco Di Summa
+        affiliation: University of Padua
+        title: Comparing branch-and-bound, cutting planes, and branch-and-cut
+        slides:
+          - label: Slides
+            href: https://ayw2026.github.io/files/PhDSchool/10AYW-PhDSchool-DiSummaMarco-ComparingBB-CP-BC.pdf
+      - name: Francesco Rinaldi
+        affiliation: University of Padua
+        title: 'Frank–Wolfe and friends: a journey into projection-free optimization methods'
+        slides:
+          - label: Slides
+            href: https://ayw2026.github.io/files/PhDSchool/10AYW-PhDSchool-RinaldiFrancesco-FrankWolfe.pdf
+      - name: Domenico Salvagnin
+        affiliation: University of Padua
+        title: Computational Research 101
+        slides:
+          - label: Slides
+            href: https://ayw2026.github.io/files/PhDSchool/10AYW-PhDSchool-SalvagninDomenico-Benchmarking.pdf
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Alice Raffaele, role: chair, affiliation: University of Padua}
+        - {name: Manuel Aprile, affiliation: University of Padua}
+        - {name: Francesco Cavaliere, affiliation: FICO}
+        - {name: Martina Galeazzo, affiliation: University of Padua}
+        - {name: Dario Palasgo, affiliation: University of Padua}
+        - {name: Anthony Palmieri, affiliation: University of Padua}
+        - {name: Lorenzo Perinello, affiliation: University of Padua}
+        - {name: Matteo Pernini, affiliation: ESSEC Business School}
+        - {name: Gabriele Sanguin, affiliation: University of Padua}
+  photos:
+    - {src: /assets/images/workshops/padua-2026-group.webp, alt: 'Participants of the 10th AIROYoung Workshop, Padua
+        2026'}
+  documents:
+    - label: Book of abstracts (PDF)
+      href: https://ayw2026.github.io/files/10AYW-BookOfAbstracts.pdf
+    - label: Programme (PDF)
+      href: https://ayw2026.github.io/files/10AYW-FinalSchedule-v20260212.pdf
+    - label: Poster (PDF)
+      href: https://ayw2026.github.io/files/10AYW-Poster.pdf
+    - label: Closing slides, with the participation figures (PDF)
+      href: https://ayw2026.github.io/files/10AYW-Closing.pdf
+    - label: Roundtable on ten years of AIROYoung, slides (PDF)
+      href: https://ayw2026.github.io/files/10AYW-Roundtable.pdf
+    - label: Report in IFORS News, June 2026, p. 32 (PDF)
+      href: https://ifors.org/newsletter/ifors-news-june2026.pdf
+    - label: '“Modeling a Community of Young Researchers: On the Origins of AIROYoung”, OR/MS Tomorrow, 2026'
+      href: >-
+        https://www.informs.org/Publications/OR-MS-Tomorrow/Modeling-a-Community-of-Young-Researchers-On-the-Origins-of-AIROYoung
+  sponsors:
+    - AIRO
+    - Department of Information Engineering, University of Padua
+    - Department of Mathematics, University of Padua
+    - CNR-IASI
+    - CNR-IAC
+    - Cargoful
+    - Centrale del Latte di Vicenza
+    - Distilleria F.lli Brunello
+    - FICO
+    - Fondazione LINKS
+    - Hexaly
+    - SF Express
+    - Mosek
+    - Multiprotexion
+    - OPTIMeasy
+    - Optit
+    - Springer
+
+- id: pavia-2025
+  number: 9
+  title: 9th AIROYoung Workshop
+  theme: Shaping a Sustainable Future in the Era of Big Data
+  city: Pavia
+  region: Lombardy
+  lat: 45.1869
+  lon: 9.1569
+  start: '2025-02-26'
+  end: '2025-02-28'
+  host: University of Pavia
+  venue: Aula Scarpa, University of Pavia
+  logo: /assets/images/workshops/pavia-2025-cover.webp
+  summary: >-
+    The ninth workshop took place at the University of Pavia. It combined three keynote talks, 46 contributed talks,
+    seven industry presentations and a poster session.
+  website: https://mate.unipv.it/ayw2025/
+  facts:
+    - More than 110 participants, all in person
+    - Free of charge, with 16 accommodation grants
+    - Optit “OR in Practice” Presentation Prize to Lavinia Ghilardi (Politecnico di Milano)
+    - Fedegari Best Poster Prize to Alessandro Druetto (University of Turin)
+    - >-
+      Best Paper Award to “A Heuristic Approach for Sustainable Crop Rotation Planning” by Luca Nerozzi, Mario Benini,
+      Paolo Detti, Emanuele Blasi and Maria Teresa Cappella
+    - A guided walk about the Battle of Pavia, 500 years later, and a social dinner
+  plenaries:
+    - name: Ruth Misener
+      affiliation: Imperial College London
+      title: Bayesian optimization for mixed feature spaces using tree kernels and graph kernels
+      website: https://profiles.imperial.ac.uk/r.misener
+    - name: Luca Maria Gambardella
+      affiliation: Università della Svizzera italiana
+      title: 'AI in industry and academia: war or alliance?'
+    - name: Neil Yorke-Smith
+      affiliation: Delft University of Technology
+      title: Machine Learning Augmented Branch and Bound for Mixed Integer Linear Programming
+      website: https://starlab.ewi.tudelft.nl/yorke-smith/
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Ambrogio Bernardelli, affiliation: University of Pavia}
+        - {name: Bernardo Forni, affiliation: University of Pavia}
+        - {name: Davide Duma, affiliation: University of Pavia}
+        - {name: Eleonora Vercesi, affiliation: 'Università della Svizzera italiana, IDSIA'}
+        - {name: Gabor Riccardi, affiliation: University of Pavia}
+        - {name: Sara Cambiaghi, affiliation: University of Pavia}
+        - {name: Simone Milanesi, affiliation: University of Pavia}
+        - {name: Claudio Tomasi, affiliation: University of Bergamo}
+  documents:
+    - label: Programme
+      href: https://mate.unipv.it/ayw2025/#schedule-section
+    - label: Book of abstracts (PDF)
+      href: https://mate.unipv.it/ayw2025/assets/BoA.pdf
+    - label: Report in IFORS News, June 2025, pp. 25–26 (PDF)
+      href: https://www.ifors.org/newsletter/ifors-news-june2025.pdf
+    - label: Report on MaddMaths! (in Italian)
+      href: >-
+        https://maddmaths.simai.eu/divulgazione/ricerca-operativa/gli-anni-delle-immense-compagnie-nel-cuore-del-9-airo-young-workshop/
+  sponsors:
+    - SEA Vision
+    - ARGO Vision
+    - Fedegari
+    - FICO
+    - Gurobi
+    - ITIR
+    - Multiprotexion
+    - DaisyLabs
+    - beSharp
+    - Optit
+    - Agile Lab
+    - Cargoful
+    - ACTOR
+    - d-fine
+    - Circle Group
+    - AIRO
+    - AIROYoung
+    - PhD Math Pavia
+    - PhD CompMat Pavia
+    - CompOpt Group
+
+- id: rende-2024
+  number: 8
+  title: 8th AIROYoung Workshop
+  theme: Emerging technologies for decision support systems and innovative optimization paradigms
+  city: Rende
+  region: Calabria
+  lat: 39.3615
+  lon: 16.226
+  start: '2024-02-14'
+  end: '2024-02-16'
+  host: University of Calabria
+  venue: University Club, University of Calabria
+  logo: /assets/images/workshops/rende-2024-logo.webp
+  summary: >-
+    The eighth workshop was held at the University of Calabria in Rende. Young researchers presented 45 talks in ten
+    sessions, along with three plenary lectures, two social dinners and a guided tour of Cosenza.
+  website: https://www.unical.it/ayw2024/
+  facts:
+    - About 60 young researchers from all over Europe
+    - >-
+      Topics from scheduling, routing, healthcare and railway optimization to data science and artificial intelligence
+    - Free of charge, with ten grants that covered accommodation on campus
+    - A Calabrian dinner in Rende, a guided tour of Cosenza and a dinner in Montalto Uffugo
+  plenaries:
+    - name: Manlio Gaudioso
+      affiliation: University of Calabria
+      title: >-
+        Optimization for feature selection in machine learning: a bridge between continuous and discrete models
+    - name: Daniele Vigo
+      affiliation: University of Bologna
+      title: Solving large to huge scale vehicle routing problems
+    - name: Claudio Sterle
+      affiliation: University of Naples Federico II
+      title: >-
+        Truck-and-drone delivery systems for last-mile logistics: overview, exact approaches and challenges
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Cristian Belfiore, affiliation: University of Calabria}
+        - {name: Alessia Ciacco, affiliation: University of Calabria}
+        - {name: Annarita De Maio, affiliation: University of Calabria}
+        - {name: Stefania Ferrisi, affiliation: University of Calabria}
+        - {name: Martina Luzzi, affiliation: University of Calabria}
+        - {name: Giusy Macrina, affiliation: University of Calabria}
+        - {name: Chiara Maragò, affiliation: University of Calabria}
+        - {name: Veronica Mosca, affiliation: University of Calabria}
+        - {name: Francesco Saccomanno, affiliation: University of Calabria}
+        - {name: Edoardo Scalzo, affiliation: University of Calabria}
+        - {name: Sara Stoia, affiliation: University of Calabria}
+  proceedings:
+    title: >-
+      Beyond Frontiers of Operations Research: Emerging Technologies and Innovative Optimization Paradigms
+    series: AIRO Springer Series
+    year: 2025
+    url: https://doi.org/10.1007/978-3-031-85894-9
+  documents:
+    - label: Programme
+      href: https://www.unical.it/ayw2024/programme/
+    - label: Book of abstracts (PDF)
+      href: https://drive.google.com/file/d/14EPuI3K4hUHqqRZg8pA1efL0ce9ev-uC/view?usp=drive_link
+    - label: Article in IFORS News, June 2024, p. 26 (PDF)
+      href: https://www.ifors.org/newsletter/ifors-news-june-2024.pdf#page=26
+  sponsors:
+    - AIRO
+    - Department of Mechanical, Energy and Management Engineering, University of Calabria
+    - Department of Economics, Statistics and Finance, University of Calabria
+    - Link Telecomunicazioni
+    - NET PS
+    - EVO-BI
+    - Panificio “Il filone silano”
+    - Multiprotexion
+    - Barci Engineering
+    - EUROPAN
+    - Optit
+    - IGeA
+    - d-fine
+    - dulcis in fiore
+    - FISAR
+    - Cantine Giraldi & Giraldi
+    - De Caro Vini
+    - Siemens
+
+- id: milan-2023
+  number: 7
+  title: 7th AIROYoung Workshop
+  theme: Operations Research Beyond Frontiers
+  city: Milan
+  region: Lombardy
+  lat: 45.4768
+  lon: 9.232
+  start: '2023-02-15'
+  end: '2023-02-17'
+  host: University of Milan
+  venue: Department of Computer Science, University of Milan
+  logo: /assets/images/workshops/milan-2023-logo.webp
+  summary: >-
+    The seventh workshop was held in person at the Department of Computer Science of the University of Milan, with
+    two plenary talks, 39 contributed talks by PhD students, postdocs and researchers, and four industrial talks.
+  website: https://ayw2023.di.unimi.it/
+  facts:
+    - 67 participants, 81% of them from Italy
+    - Industrial talks by Optit, Multiprotexion, Target Reply and LAIFE Reply
+    - Free of charge, with nine grants that covered accommodation for the whole event
+    - Guided tour of the Leonardo3 exhibition, and dinner near Piazza Duomo
+  plenaries:
+    - name: Paolo Boldi
+      affiliation: University of Milan
+      title: Centralities in graphs. The strange case of directedness & monotonicity
+      website: https://boldi.di.unimi.it
+    - name: Claudia D’Ambrosio
+      affiliation: CNRS and École Polytechnique
+      title: Mathematical optimization to guarantee safety in Urban Air Mobility
+      website: https://www.lix.polytechnique.fr/~dambrosio/
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Michele Barbato, affiliation: University of Milan}
+        - {name: Alberto Boggio Tomasaz, affiliation: University of Milan}
+        - {name: Alberto Ceselli, affiliation: University of Milan}
+        - {name: Rosario Messana, affiliation: University of Milan}
+        - {name: Cristina Ondei, affiliation: University of Milan}
+        - {name: Marco Premoli, affiliation: University of Milan}
+  photos:
+    - {src: /assets/images/workshops/milan-2023-group.webp, alt: 'Participants of the 7th AIROYoung Workshop, Milan
+        2023'}
+  proceedings:
+    title: >-
+      Beyond Frontiers of Operations Research: Emerging Technologies and Innovative Optimization Paradigms
+    series: AIRO Springer Series
+    year: 2025
+    url: https://doi.org/10.1007/978-3-031-85894-9
+  documents:
+    - label: Programme (PDF)
+      href: https://ayw2023.di.unimi.it/content/final_schedule_7AYW.pdf
+    - label: Booklet with all the abstracts (PDF)
+      href: https://ayw2023.di.unimi.it/content/Booklet_7AYW.pdf
+  sponsors:
+    - AIRO
+    - Department of Computer Science, University of Milan
+    - Multiprotexion
+    - Optit
+    - Target Reply
+    - LAIFE Reply
+    - Optrail
+    - S2E
+
+- id: rome-2022
+  number: 6
+  title: 6th AIROYoung Workshop
+  theme: Operation Research and Data Science in Public Services
+  city: Rome
+  region: Lazio
+  lat: 41.8548
+  lon: 12.4708
+  start: '2022-02-23'
+  end: '2022-02-25'
+  host: Roma Tre University, in person and online
+  venue: Roma Tre University, in person and online
+  logo: /assets/images/workshops/rome-2022-logo.webp
+  cover: /assets/images/workshops/rome-2022-cover.webp
+  logo_bg: '#7ac9d0'
+  summary: >-
+    The sixth workshop took place at Roma Tre University and online. It offered two plenary talks, 27 in-person presentations
+    by PhD students and researchers, 15 short pitch talks given online and a tutorial by FICO.
+  website: https://web.archive.org/web/20230118215217/https://ayw2022.uniroma3.it/
+  website_label: Archived website
+  facts:
+    - 133 participants, half in Rome and half online
+    - 27 talks in Rome, and 15 pitch talks of five minutes online
+    - Free of charge, with accommodation for 13 participants thanks to AIRO and to the sponsors
+    - A tutorial on FICO Xpress Insight by Selene Silvestri
+    - Guided tour of Trastevere, and workshop dinner near the Trevi Fountain
+  plenaries:
+    - name: Marco Pranzo
+      affiliation: University of Siena
+      title: Optimizing our life
+    - name: Paola Pellegrini
+      affiliation: Université Gustave Eiffel
+      title: A glimpse on the mission of OR researchers in rail traffic management
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Marcella Samà, role: chair, affiliation: Roma Tre University}
+        - {name: Tommaso Bosi, affiliation: Roma Tre University}
+        - {name: Matteo Cosmi, affiliation: University of Luxembourg}
+        - {name: Bianca Pascariu, affiliation: Roma Tre University}
+        - {name: Marta Leonina Tessitore, affiliation: Roma Tre University}
+  photos:
+    - {src: /assets/images/workshops/rome-2022-group.webp, alt: 'Participants of the 6th AIROYoung Workshop, in Rome
+        and online, 2022'}
+  proceedings:
+    title: Operations Research and Data Science in Public Services
+    series: AIRO Springer Series
+    year: 2023
+    url: https://doi.org/10.1007/978-3-031-34546-3
+  documents:
+    - label: Article in IFORS News, June 2022, pp. 19–20 (PDF)
+      href: https://www.ifors.org/newsletter/ifors-news-june-2022.pdf#page=19
+  sponsors:
+    - AIRO
+    - FICO
+    - ACTOR
+
+- id: naples-2021
+  number: 5
+  title: 5th AIROYoung Workshop
+  theme: 'Optimization and Data Science: Trends and Applications'
+  city: Naples
+  region: Campania
+  lat: 40.8467
+  lon: 14.2561
+  start: '2021-02-10'
+  end: '2021-02-12'
+  host: University of Naples Federico II, online
+  venue: Online, organised with the University of Naples Federico II
+  logo: /assets/images/workshops/naples-2021-logo.webp
+  summary: >-
+    The fifth workshop was held online, together with the AIRO PhD School 2021. PhD students and researchers gave
+    35 talks in 11 sessions, alongside two plenary lectures, an invited session by IGT Italia and a session with the
+    sponsors.
+  website: https://opslab.dieti.unina.it/index.php/en/airo-phds-2021-5ayw/5th-airo-young-workshop
+  facts:
+    - 358 people signed up for the joint event, 300 of them for the workshop
+    - Participants in the workshop came from 33 countries
+    - >-
+      Planned at the Accademia di Scienze Fisiche e Matematiche in Naples, it moved online because of the pandemic
+    - >-
+      An online aperitif, and a virtual “social tour of the world” with videos sent by the participants from their
+      own cities
+    - 'Best talks: Gabriele Dragotto, Daniel Faccini and Bernardo Martin Iradi'
+    - 'Best papers in the proceedings: Veronica Dal Sasso, Carlo Motta and Andrea Mancuso'
+  plenaries:
+    - name: Alberto Ceselli
+      affiliation: University of Milan
+      title: Integrated methods for prescriptive analytics
+    - name: Ivana Ljubić
+      affiliation: ESSEC Business School, Paris
+      title: New integer and bilevel formulations for the k-Vertex Cut Problem
+  joint:
+    title: AIRO PhD School 2021
+    short: PhD School
+    start: '2021-02-08'
+    end: '2021-02-10'
+    lecturers:
+      - name: Maria Grazia Speranza
+        affiliation: University of Brescia
+        title: The richness of vehicle routing problems
+      - name: Antonio Frangioni
+        affiliation: University of Pisa
+        title: The long road to practical decomposition methods
+      - name: Michele Monaci
+        affiliation: University of Bologna
+        title: A gentle introduction to approximation algorithms
+      - name: Stefano Lucidi
+        affiliation: Sapienza University of Rome
+        title: Derivative-free methods for black-box optimization problems
+      - name: Manlio Gaudioso
+        affiliation: University of Calabria and ICAR-CNR
+        title: Optimization Models and Classification
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Veronica Dal Sasso, role: co-chair, affiliation: Optrail}
+        - {name: Andrea Mancuso, affiliation: University of Naples Federico II}
+        - {name: Adriano Masone, role: co-chair, affiliation: University of Naples Federico II}
+        - {name: Valentina Morandi, role: co-chair, affiliation: Free University of Bozen-Bolzano}
+    - name: Programme committee of the PhD School
+      members:
+        - {name: Pasquale Avella, affiliation: University of Sannio}
+        - {name: Maurizio Boccia, affiliation: University of Naples Federico II}
+        - {name: Raffaele Cerulli, affiliation: University of Salerno}
+        - {name: Dario Pacciarelli, affiliation: Roma Tre University}
+        - {name: Antonio Sforza, affiliation: University of Naples Federico II}
+        - {name: Claudio Sterle, affiliation: University of Naples Federico II}
+        - {name: Daniele Vigo, affiliation: University of Bologna}
+  proceedings:
+    title: 'Optimization and Data Science: Trends and Applications'
+    series: AIRO Springer Series
+    year: 2021
+    url: https://doi.org/10.1007/978-3-030-86286-2
+  documents:
+    - label: Programme of the joint event (PDF)
+      href: https://drive.google.com/file/d/1Xu07cTmw-uIy0LFZ59CHfCMEJloT7Qtq/view?usp=sharing
+    - label: Book of abstracts (PDF)
+      href: https://drive.google.com/file/d/1X47qwQ-n4E7HHXKjeQGQW9BVUl8ipTJZ/view?usp=sharing
+    - label: 'Plenary lectures: abstracts and videos'
+      href: >-
+        https://opslab.dieti.unina.it/index.php/en/airo-phds-2021-5ayw/5th-airo-young-workshop/lecturers
+    - label: 'PhD School lectures: abstracts, slides and videos'
+      href: https://opslab.dieti.unina.it/index.php/en/airo-phds-2021-5ayw/airo-phd-school-2021/lecturers
+    - label: Article in IFORS News, June 2021, pp. 24–26 (PDF)
+      href: https://www.ifors.org/newsletter/ifors-news-june-2021.pdf#page=24
+  sponsors:
+    - AIRO
+    - ACTOR
+    - Optit
+    - Circle Group
+    - Kantar
+    - Lottomatica
+    - Optrail
+    - Springer
+    - Department of Engineering, University of Sannio
+    - Department of Mathematics, University of Salerno
+    - DIETI and its PhD programmes, University of Naples Federico II
+
+- id: bozen-2020
+  number: 4
+  title: 4th AIROYoung Workshop
+  theme: New Advances in Optimization, Machine Learning and Data Science
+  city: Bozen-Bolzano
+  region: Trentino-Alto Adige
+  lat: 46.4981
+  lon: 11.3507
+  start: '2020-02-05'
+  end: '2020-02-07'
+  host: Free University of Bozen-Bolzano
+  venue: Free University of Bozen-Bolzano
+  logo: /assets/images/workshops/bozen-2020-logo.webp
+  cover: /assets/images/workshops/bozen-2020-cover.webp
+  logo_bg: '#3637b2'
+  summary: >-
+    The fourth AIROYoung workshop was hosted by the Free University of Bozen-Bolzano, with two plenary talks, an invited
+    session on Operations Research and Data Science, 22 seminars and a pitch-talk session for first-year PhD students.
+  website: >-
+    https://web.archive.org/web/20230105081251/https://www.unibz.it/en/events/132924-4th-airoyoung-workshop-optimization-at-the-crossroads-of-italy-and-north-europe
+  website_label: Archived event page
+  facts:
+    - 51 participants, 32% of them from outside Italy
+    - 22 seminars in seven thematic sessions, from maritime applications to last-mile delivery
+    - A session of pitch talks, to explain a research topic in simple words in just one minute
+    - Free of charge, with 15 grants for the participants
+    - Social dinner and guided tour of the city
+  plenaries_label: Plenary and invited speakers
+  plenaries:
+    - name: Claudia Archetti
+      affiliation: ESSEC Business School, Paris
+      title: Routing Problems in Last-Mile Delivery Services
+    - name: David Pisinger
+      affiliation: Technical University of Denmark
+      title: Optimization Problems in Airport Baggage Handling
+    - name: Tullia Padellini
+      affiliation: Sapienza University of Rome
+      title: Building bridges between Operations Research and Data Science
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Valentina Morandi, role: chair, affiliation: Free University of Bozen-Bolzano}
+        - {name: Lavinia Amorosi, affiliation: Sapienza University of Rome}
+        - {name: Rossana Cavagnini, affiliation: RWTH Aachen University}
+        - {name: Veronica Dal Sasso, affiliation: Optrail}
+        - {name: Martina Fischetti, affiliation: Vattenfall}
+        - {name: Alice Raffaele, affiliation: University of Trento}
+  photos:
+    - {src: /assets/images/workshops/bozen-2020-group.webp, alt: 'Participants of the 4th AIROYoung Workshop, Bozen-Bolzano
+        2020'}
+    - {src: /assets/images/workshops/bozen-2020-organisers.webp, alt: 'Female organisers of our first workshops, together in Bozen'}
+  proceedings:
+    title: 'The AIROYoung Experience: Operations Research for Young Enthusiasts'
+    series: Operations Research Forum, topical collection
+    year: 2020–2021
+    url: https://link.springer.com/collections/aihifegghi
+  documents:
+    - label: Book of abstracts (PDF)
+      href: https://www.dropbox.com/s/6c8c3lnbwbisr43/Bookofabstracts.pdf?dl=0
+    - label: Report in IFORS News, March 2021, pp. 64–65 (PDF)
+      href: https://ifors.org/newsletter/ifors-news-march2021.pdf
+  sponsors:
+    - Free University of Bozen-Bolzano
+    - AIRO
+    - Optit
+    - ACTOR
+    - Loacker S.p.A.
+
+- id: rome-2019
+  number: 3
+  title: 3rd AIROYoung Workshop
+  theme: Advanced Methods in Optimization and Data Science
+  city: Rome
+  region: Lazio
+  lat: 41.9035
+  lon: 12.5148
+  start: '2019-03-28'
+  end: '2019-03-29'
+  host: Sapienza University of Rome
+  venue: Aula degli Organi Collegiali, Sapienza University of Rome
+  logo: /assets/images/workshops/rome-2019-logo.webp
+  cover: /assets/images/workshops/rome-2019-cover.webp
+  logo_bg: '#171e3e'
+  summary: >-
+    The third AIROYoung workshop followed the first AIROYoung PhD School at Sapienza University of Rome. Over four
+    days the two events offered two invited lectures, four tutorials, two plenary talks and 17 seminars, with no participation
+    fee.
+  website: https://web.archive.org/web/20230105083157/http://workshop.airoyoung.org/2019
+  website_label: Archived website
+  facts:
+    - About 60 participants from eight countries, between the workshop and the PhD School
+    - 17 talks in four thematic sessions, from machine learning to logistics and transportation
+    - The first plastic-free event at Sapienza
+    - Guided tour of Villa Farnesina, and social dinner
+  plenaries:
+    - name: Laura Palagi
+      affiliation: Sapienza University of Rome
+      title: Optimization issues in Deep Learning
+    - name: Paolo Dell’Olmo
+      affiliation: Sapienza University of Rome
+      title: Mathematical Programming Models for Optimal Aggregation of Multi-Agent Preferences
+  joint:
+    title: 1st AIROYoung PhD School
+    short: PhD School
+    start: '2019-03-26'
+    end: '2019-03-28'
+    lecturers:
+      - name: Teodor Crainic
+        affiliation: Université du Québec à Montréal
+        title: >-
+          Parallel Meta-heuristics for Combinatorial Optimization with Applications to Network Design and Routing
+      - name: Endre Boros
+        affiliation: Rutgers University
+        title: >-
+          Partially defined Boolean functions and logical analysis of data: what is ethical machine learning?
+    tutorials:
+      - name: Lavinia Amorosi
+        affiliation: Sapienza University of Rome
+        title: A practical introduction to Bensolve and Polyscip for multicriteria linear optimization
+      - name: Nicola Gastaldon
+        affiliation: University of Padua and Trans-cel
+        title: Exposing C++ classes to Python
+      - name: Jamie Fairbrother
+        affiliation: Lancaster University
+        title: 'Introduction to Julia: a modern programming language for Operational Research'
+      - name: Mathieu Tanneau
+        affiliation: GERAD, Montréal
+        title: From math to code
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Lavinia Amorosi, affiliation: Sapienza University of Rome}
+        - {name: Veronica Dal Sasso, affiliation: Optrail}
+        - {name: Martina Fischetti, affiliation: Vattenfall}
+        - {name: Anna Melchiori, affiliation: CNR}
+        - {name: Tommaso Pastore, affiliation: University of Naples Federico II}
+        - {name: Alberto Santini, affiliation: Universitat Pompeu Fabra}
+  photos:
+    - {src: /assets/images/workshops/rome-2019-group.webp, alt: 'Participants of the 3rd AIROYoung Workshop, Rome
+        2019'}
+  documents:
+    - label: Programme of the workshop and of the PhD School (PDF)
+      href: https://www.dss.uniroma1.it/sites/default/files/AllegatiNewsEventi/AIROyoung%20Workshop.pdf
+  sponsors:
+    - AIRO
+    - Sapienza University of Rome
+    - Optit
+    - Vattenfall
+    - Optrail
+    - ACTOR
+    - Montreal OR Student Chapter (MORSC)
+    - CORS
+    - GERAD
+    - CIRRELT
+
+- id: cosenza-2018
+  number: 2
+  title: 2nd AIROYoung Workshop
+  theme: Logistics Optimisation and Applied Operational Research
+  city: Cosenza
+  region: Calabria
+  lat: 39.3621
+  lon: 16.2237
+  start: '2018-03-01'
+  end: '2018-03-02'
+  host: University of Calabria
+  venue: University of Calabria, Rende (Cosenza)
+  logo: /assets/images/workshops/cosenza-2018-logo.webp
+  summary: >-
+    The second AIROYoung workshop took place at the University of Calabria, in Rende (Cosenza), with plenary lectures
+    by Geir Hasle and Roberto Roberti and an invited lecture from industry.
+  website: https://web.archive.org/web/20221109091819/http://workshop.airoyoung.org/2018
+  website_label: Archived website
+  facts:
+    - More than 40 participants from five countries, and 28 abstracts
+    - >-
+      No enrolment fee, with accommodation, two lunches, the social dinner and a shuttle from Lamezia Terme airport
+      offered while funds lasted
+    - >-
+      An invited lecture from industry about real-world supply chains, by Pierluigi Montanari (NTT Data)
+    - It took place while a heavy snowstorm was crossing Europe
+  plenaries_label: Invited speakers
+  plenaries:
+    - name: Geir Hasle
+      affiliation: SINTEF Digital, Oslo
+      title: Applied Operational Research – examples from a contract research organization
+    - name: Roberto Roberti
+      affiliation: Vrije Universiteit Amsterdam
+    - name: Pierluigi Montanari
+      affiliation: NTT Data
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Annarita De Maio}
+        - {name: Giusy Macrina}
+        - {name: Rosario Paradiso}
+        - {name: Vittorio Solina}
+  photos:
+    - {src: /assets/images/workshops/cosenza-2018-group.webp, alt: 'Participants of the 2nd AIROYoung Workshop, Cosenza
+        2018'}
+  documents:
+    - label: Call for participation
+      href: https://dmatheorynet.blogspot.com/2017/12/dmanet-2nd-airoyoung-workshop-fee.html
+    - label: >-
+        “How to Organize an OR Workshop: the AIROYoung Experience”, open-access article on the first four editions
+      href: https://doi.org/10.1007/s43069-020-00031-2
+  sponsors:
+    - NTT Data
+    - Link Telecomunicazioni
+    - Optit
+    - AIRO
+    - VeRoLog
+    - WeSmart
+    - University of Calabria
+    - Nicola Colavolpe & C. S.N.C.
+    - Caffé Iaquinta
+
+- id: rome-2017
+  number: 1
+  title: 1st AIROYoung Workshop
+  theme: Emerging Optimisation Problems in Complex Networks
+  city: Rome
+  region: Lazio
+  lat: 41.9035
+  lon: 12.5148
+  start: '2017-02-16'
+  end: '2017-02-17'
+  host: Sapienza University of Rome
+  venue: Department of Statistical Sciences, Sapienza University of Rome
+  logo: /assets/images/workshops/rome-2017-logo.webp
+  logo_bg: '#046481'
+  summary: >-
+    The first AIROYoung workshop was held over two days at the Department of Statistical Sciences of Sapienza University
+    of Rome, with two invited talks and 13 seminars by young researchers.
+  website: https://web.archive.org/web/20221109091819/http://workshop.airoyoung.org/2017
+  website_label: Archived website
+  facts:
+    - Two invited talks and 13 seminars by young researchers in two days
+    - Free of charge, with a travel allowance for nine participants
+    - Held under the patronage of AIRO and EURO
+  plenaries_label: Invited speakers
+  plenaries:
+    - name: Justo Puerto
+      affiliation: University of Seville
+      title: A fresh view on k-sum optimization and the Discrete Ordered Median Problem
+    - name: Maria Grazia Scutellà
+      affiliation: University of Pisa
+      title: 'Optimizing Green Wireless Local Area Networks: nominal and uncertain scenarios'
+  committees:
+    - name: Organising committee
+      members:
+        - {name: Lavinia Amorosi, affiliation: Sapienza University of Rome}
+        - {name: Alberto Maria Santini, affiliation: University of Bologna}
+  photos:
+    - {src: /assets/images/workshops/rome-2017-group.webp, alt: 'Participants of the 1st AIROYoung Workshop, Rome
+        2017'}
+  documents:
+    - label: Programme (PDF)
+      href: https://www.dss.uniroma1.it/sites/default/files/AllegatiNewsEventi/Program.pdf
+    - label: Poster (PDF)
+      href: https://www.dss.uniroma1.it/sites/default/files/AllegatiNewsEventi/Locandina.pdf
+  sponsors:
+    - EURO
+    - AIRO
+    - Sapienza University of Rome

@@ -1,0 +1,21 @@
+# Webinars organised by AIROYoung, the most recent first. Add `video: https://…` if there is a recording.
+intro: >-
+  Five webinars organised in 2023 and 2024 with the Logistics & Optimization Group of the Universidade Federal da
+  Paraíba (LOG-UFPB), in João Pessoa, Brazil.
+items:
+  - date: '2024-05-13'
+    title: Optimal location of charging stations for electric vehicles
+    speaker: Maria Grazia Speranza
+    note: 'With a second talk, “Women: leaders against all odds”, for the International Day of Women in Mathematics.'
+  - date: '2023-12-04'
+    title: 'The New OROps: Build more decision models, not more decision tools'
+    speaker: Sebastián Quintero
+  - date: '2023-10-31'
+    title: Machine Learning to Optimization Pipelines – Fallacies and Promises
+    speaker: Meinolf Sellmann
+  - date: '2023-09-27'
+    title: Stochastic Districting
+    speaker: Francisco Saldanha da Gama
+  - date: '2023-05-11'
+    title: Bounding multistage optimization problems under uncertainty
+    speaker: Francesca Maggioni

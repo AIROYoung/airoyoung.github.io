@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Face from '../components/Face.astro';
+import { board, site, url } from '../lib/data';
+
+const [current, ...past] = board.boards;
+---
+<Base title="Board" description="The board of AIROYoung, the past boards and the founders of the chapter.">
+  <header class="page-head">
+    <p class="eyebrow">Board</p>
+    <h1>The people behind AIROYoung</h1>
+    <p>
+      {board.intro}{' '}
+      {site.email && <>Write to us at <a href={`mailto:${site.email}`}>{site.email}</a>.</>}
+    </p>
+  </header>
+
+  <section class="section" style="margin-top:0" aria-labelledby="now-h">
+    <div class="section-head"><h2 id="now-h">Board {current.years}</h2></div>
+    <div class="people">
+      {current.members.map((m) => (
+        <article class="person">
+          <span class="ph"><Face name={m.name} photo={m.photo} class="ph-in" size={112} /></span>
+          <div class="person-name">{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}</div>
+          {m.role && <div class="person-role">{m.role}</div>}
+          {m.affiliation && <div class="person-aff">{m.affiliation}</div>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {past.map((b) => (
+    <section class="section" aria-label={`Board ${b.years}`}>
+      <div class="section-head"><h2>Board {b.years}</h2></div>
+      <ul class="people-row">
+        {b.members.map((m) => (
+          <li>
+            <Face name={m.name} photo={m.photo} class="av-lg" size={64} />
+            <span><strong>{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}</strong><small>{m.role}</small></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="founders-h">
+    <div class="section-head"><h2 id="founders-h">Founders</h2><a class="more" href={url('about/our-story/')}>Read our story&nbsp;→</a></div>
+    <ul class="people-row">
+      {board.founders.map((m) => (
+        <li>
+          <Face name={m.name} photo={m.photo} class="av-lg" size={64} />
+          <span><strong>{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}</strong><small>Founder</small></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

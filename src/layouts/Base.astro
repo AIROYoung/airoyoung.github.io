@@ -1,0 +1,253 @@
+---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-400-italic.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/global.css';
+import '../styles/airoyoung.css';
+import Icon from '../components/Icon.astro';
+import { site, url, nextWorkshop } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  jsonld?: object;
+}
+const { title, description = site.description, image = '/assets/images/brand/airoyoung-share.jpg', jsonld } = Astro.props;
+// Draft previews (PREVIEW=1 npm run build): keep them out of search engines and say it on the page.
+const isPreview = process.env.CF_PAGES === '1' || process.env.PREVIEW === '1';
+const fullTitle = title ? `${title} · AIROYoung` : 'AIROYoung · Young Researchers Chapter of AIRO';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const isError = /\/404(\.html)?\/?$/.test(Astro.url.pathname);
+const ogImage = new URL(url(image), Astro.site);
+
+const nav = [
+  { href: 'workshops/', label: 'Workshops' },
+  { href: 'award/', label: 'Dissertation Award' },
+  { href: 'opportunities/', label: 'Opportunities' },
+  { href: 'conferences/', label: 'Conferences' },
+  { href: 'resources/', label: 'Resources' },
+  { href: 'board/', label: 'Board' },
+  { href: 'about/', label: 'About' },
+];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => here.startsWith(url(href).replace(/\/?$/, '/'));
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {(isPreview || isError) && <meta name="robots" content="noindex, nofollow" />}
+    {!isError && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title="AIROYoung news" href={url('news/feed.xml')} />
+    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171412" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AIROYoung" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!isError && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@AIROYoung" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+
+    <script is:inline>
+      // Apply the saved theme before first paint to avoid a flash.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={url('')} aria-label="AIROYoung, home">
+          <img class="logo-light" src={url('/assets/images/brand/airoyoung-logo.svg')} alt="AIROYoung" width="291" height="145" />
+          <img class="logo-dark" src={url('/assets/images/brand/airoyoung-logo-dark.svg')} alt="" aria-hidden="true" width="291" height="145" />
+        </a>
+        {isPreview && <span class="draft-tag" title="Draft preview, not the live site">Draft</span>}
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li>
+                <a href={url(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a class="join-btn" href={url('about/#join')}>Join us</a>
+        <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+          <span class="sun"><Icon name="moon" /></span>
+          <span class="moon"><Icon name="sun" /></span>
+        </button>
+        <button class="icon-btn menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+          <Icon name="menu" />
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot name="hero" />
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand foot-logo" href={url('')} aria-label="AIROYoung, home">
+              <img class="logo-light" src={url('/assets/images/brand/airoyoung-logo.svg')} alt="AIROYoung" width="291" height="145" loading="lazy" />
+              <img class="logo-dark" src={url('/assets/images/brand/airoyoung-logo-dark.svg')} alt="" aria-hidden="true" width="291" height="145" loading="lazy" />
+            </a>
+            <a class="foot-parent" href={site.airo_url} rel="noopener">
+              <img src={url('/assets/images/partners/airo.webp')} alt="AIRO" width="77" height="30" loading="lazy" />
+              <span>AIROYoung is a chapter of AIRO, the Italian Operational Research Society</span>
+            </a>
+            <div class="social">
+              <a href={site.links.linkedin} rel="noopener" aria-label="AIROYoung on LinkedIn"><Icon name="linkedin" /></a>
+              <a href={site.links.x} rel="noopener" aria-label="AIROYoung on X"><Icon name="x" /></a>
+              <a href={site.mailing_list} rel="noopener" aria-label="AIROYoung mailing list (Google group)"><Icon name="users" /></a>
+              {site.email && <a href={`mailto:${site.email}`} aria-label="Email"><Icon name="email" /></a>}
+            </div>
+          </div>
+          <div>
+            <h2>Initiatives</h2>
+            <ul>
+              <li><a href={url('workshops/')}>Workshops</a></li>
+              {nextWorkshop && <li data-last={nextWorkshop.end}><a href={url(`workshops/${nextWorkshop.id}/`)}>Next: {nextWorkshop.city} {nextWorkshop.start.slice(0, 4)}</a></li>}
+              <li><a href={url('award/')}>Dissertation Award</a></li>
+              <li><a href={url('news/')}>News</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>For you</h2>
+            <ul>
+              <li><a href={url('opportunities/')}>Opportunities</a></li>
+              <li><a href={url('conferences/')}>Conferences</a></li>
+              <li><a href={url('resources/')}>Resources</a></li>
+              <li><a href={url('interviews/')}>Interviews</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>The chapter</h2>
+            <ul>
+              <li><a href={url('about/')}>About us</a></li>
+              <li><a href={url('board/')}>Board</a></li>
+              <li><a href={url('about/our-story/')}>Our story</a></li>
+              <li><a href={url('about/#join')}>Become a member</a></li>
+              <li><a href={site.mailing_list} rel="noopener">Mailing list</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© {year} AIROYoung</span>
+          <span><a href={url('privacy/')}>Privacy</a> · <a href={url('news/feed.xml')}>News feed</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/expiry'; // calls and dates that have expired since the last build
+      const root = document.documentElement;
+      const themeBtn = document.querySelector<HTMLButtonElement>('.theme-btn');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      const effective = () => root.getAttribute('data-theme') || (media.matches ? 'dark' : 'light');
+      const sync = () => root.setAttribute('data-theme', effective());
+      sync();
+      media.addEventListener('change', () => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        if (!saved) root.setAttribute('data-theme', media.matches ? 'dark' : 'light');
+      });
+      themeBtn?.addEventListener('click', () => {
+        const next = effective() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+
+      // Fade sections in as they scroll into view, and count the key numbers up.
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const countUp = (el: HTMLElement) => {
+        const end = Number(el.dataset.count);
+        const t0 = performance.now();
+        const step = (now: number) => {
+          const p = Math.min(1, (now - t0) / 1400);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      if (!calm && 'IntersectionObserver' in window) {
+        const targets = document.querySelectorAll<HTMLElement>('main .section, main .stats, main .edition');
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              const el = e.target as HTMLElement;
+              el.classList.add('is-in');
+              el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+              io.unobserve(el);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        targets.forEach((el) => {
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+      }
+
+      const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const nav = document.getElementById('site-nav');
+      menuBtn?.addEventListener('click', () => {
+        const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+        menuBtn.setAttribute('aria-expanded', String(open));
+        nav?.classList.toggle('open', open);
+      });
+
+      // Dialogs (speaker abstracts and bios): open, close with the X or by clicking outside.
+      document.addEventListener('click', (ev) => {
+        const t = ev.target as HTMLElement;
+        const opener = t.closest<HTMLElement>('[data-dialog]');
+        if (opener) {
+          const d = document.getElementById(opener.dataset.dialog!) as HTMLDialogElement | null;
+          if (d) { ev.preventDefault(); d.showModal(); }
+          return;
+        }
+        if (t.closest('[data-close]')) {
+          t.closest('dialog')?.close();
+          return;
+        }
+        if (t instanceof HTMLDialogElement) {
+          const r = t.getBoundingClientRect();
+          const e = ev as MouseEvent;
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) t.close();
+        }
+      });
+    </script>
+  </body>
+</html>

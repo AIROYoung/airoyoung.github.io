@@ -1,0 +1,593 @@
+---
+// Interactive map of Italy, behind the home hero and the hero of every workshop page.
+//
+// - The regions that have hosted a workshop are highlighted (map drawn at build time, see
+//   src/lib/italy.ts). Moving the pointer over a region shows its name and its workshops.
+// - The small points are young researchers. Faint links appear and fade between them: the
+//   network that the chapter builds.
+// - The workshop cities light up one after the other in chronological order: participants
+//   leave from different regions, travel to the city as a spark with a fading trail, and each
+//   arrival makes the city ring and glow brighter. An amber route joins each edition to the
+//   previous one. The next edition is orange, with a dashed ring. Then everything restarts.
+// - Every city is also a real button placed over the map (see .net-pins): with the mouse, the
+//   keyboard or a tap it opens a card with the editions held there and links to their pages.
+// - When the hero leaves the screen the animation pauses and later resumes where it stopped.
+// - With `focus` (a workshop id, used on the page of that edition) the route stops at that
+//   edition and waves of participants keep travelling to its city.
+// With reduced motion a single complete frame is drawn.
+interface Props {
+  focus?: string;
+}
+const { focus } = Astro.props;
+import { italyMap } from '../lib/italy';
+import { url, nextWorkshop } from '../lib/data';
+
+const map = italyMap();
+const payload = {
+  people: map.people.map((p) => [p.x, p.y, p.r]),
+  regions: map.regions.map((r) => ({ name: r.name, n: r.editions.length, x: r.x, y: r.y, e: r.editions })),
+  editions: map.editions.map((e) => ({ id: e.id, city: e.city, year: e.year, end: e.end, p: e.place })),
+  places: map.places.map((p) => [p.x, p.y]),
+};
+// One card per place, opened by its button. When another city is very close (Milan and Pavia,
+// Naples and Salerno) the two hit areas are pushed apart along the line that joins them.
+const CLOSE = 60; // map units
+const pins = map.places.map((p, i) => {
+  let dx = 0, dy = 0;
+  map.places.forEach((q, j) => {
+    const d = Math.hypot(p.x - q.x, p.y - q.y);
+    if (j !== i && d < CLOSE) { dx += (p.x - q.x) / d; dy += (p.y - q.y) / d; }
+  });
+  const list = p.editions.map((k) => map.editions[k]);
+  const cities = [...new Set(list.map((e) => e.city))];
+  return {
+    i,
+    list,
+    title: cities.join(' & '),
+    sameCity: cities.length === 1,
+    left: (p.x / map.width) * 100,
+    top: (p.y / map.height) * 100,
+    push: dx || dy ? `;--dx:${dx.toFixed(2)};--dy:${dy.toFixed(2)}` : '',
+    label: `${cities.join(' and ')}: ${list.map((e) => `${e.label} ${e.year}`).join(', ')}`,
+  };
+});
+---
+<div class="net-stage" aria-hidden="true" data-focus={focus}>
+  <svg viewBox={`0 0 ${map.width} ${map.height}`} preserveAspectRatio="xMidYMid meet">
+    <g class="abroad">{map.abroad.map((d) => <path d={d} />)}</g>
+    <g class="regions">{map.regions.map((r) => <path d={r.d} class:list={{ host: r.editions.length }} />)}</g>
+  </svg>
+  <canvas></canvas>
+  <script type="application/json" set:html={JSON.stringify(payload)} />
+</div>
+<div class="net-pins" role="group" aria-label="Map of the workshop cities">
+  {pins.map((p) => (
+    <div class:list={['pin', { below: p.top < 30, west: p.left > 66 }]} style={`left:${p.left.toFixed(2)}%;top:${p.top.toFixed(2)}%${p.push}`} data-place={p.i}>
+      <button type="button" aria-expanded="false" aria-controls={`pin-${p.i}`} aria-label={p.label}></button>
+      <div class="pin-card" id={`pin-${p.i}`}>
+        <strong>{p.title}</strong>
+        <ul>
+          {p.list.map((e) => (
+            <li data-last={e.upcoming ? e.end : undefined}>
+              <a href={url(`workshops/${e.id}/`)} aria-current={e.id === focus ? 'page' : undefined}>
+                <span>{e.label}{!p.sameCity && ` · ${e.city}`}</span><span class="yr">{e.upcoming && <span class="nx when-open">{e.id === nextWorkshop?.id ? 'Next' : 'Upcoming'} · </span>}{e.year}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  import { todayInRome } from '../lib/dates';
+  type Edition = { id: string; city: string; year: number; end: string; up: boolean; p: number };
+  type Region = { name: string; n: number; x: number; y: number; e: number[] };
+  type Link = { a: number; b: number; t0: number; dur: number; bend: number };
+  type Trip = { from: number; ed: number; t0: number; dur: number; bend: number; arrived: boolean };
+
+  const VW = 1000;
+  const VH = 1000;
+  const PHASE = 4.2; // seconds each edition stays in the spotlight
+  const HOLD = 4.0; // pause with everything lit before restarting
+  const FADE = 1.4;
+  const TRAIL = 0.32; // length of the trail behind a travelling spark (fraction of the arc)
+  const LAND = 0.45; // seconds for the trail to slide into the city after arrival
+  const CREAM = '255,233,212';
+  const SAND = '255,206,164';
+  const AMBER = '255,184,108';
+  const ORANGE = '255,132,38';
+
+  const stage = document.querySelector<HTMLElement>('.net-stage');
+  const canvas = stage?.querySelector('canvas');
+  const ctx = canvas?.getContext('2d');
+  const dataEl = stage?.querySelector('script[type="application/json"]');
+  const nowEl = document.querySelector<HTMLElement>('.net-now');
+
+  if (stage && canvas && ctx && dataEl) {
+    const data = JSON.parse(dataEl.textContent || '{}') as { people: number[][]; regions: Region[]; editions: Edition[]; places: number[][] };
+    const people = data.people.map(([x, y, r], i) => ({ x, y, r, ph: (i * 2.399) % (Math.PI * 2) }));
+    const { editions, regions } = data;
+    const today = todayInRome(new URLSearchParams(location.search).get('today'));
+    editions.forEach((e) => { e.up = today <= e.end; });
+    const nextEdition = editions.find((e) => e.up);
+    const places = data.places.map(([x, y]) => ({ x, y }));
+    const at = (k: number) => places[editions[k].p];
+    const paths = Array.from(stage.querySelectorAll<SVGPathElement>('.regions path'));
+    const held = editions.filter((e) => !e.up).length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const focus = editions.findIndex((e) => e.id === stage.dataset.focus);
+    const last = focus >= 0 ? focus : editions.length - 1;
+    const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+
+    // Partners for each researcher: the ten nearest ones, and a few farther ones (other
+    // regions, but never across the whole country).
+    const near: number[][] = [];
+    const far: number[][] = [];
+    people.forEach((p, i) => {
+      const all = people.map((q, j) => ({ j, d: dist(p, q) })).filter((o) => o.j !== i && o.d > 10);
+      const n = all.filter((o) => o.d < 170).sort((u, v) => u.d - v.d).slice(0, 10).map((o) => o.j);
+      near.push(n.length ? n : [(i + 1) % people.length]);
+      far.push(all.filter((o) => o.d >= 170 && o.d < 380).map((o) => o.j));
+    });
+
+    let W = 0, H = 0, dpr = 1, s = 1, ox = 0, oy = 0, right = 0;
+    const resize = () => {
+      const r = stage.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width;
+      H = r.height;
+      right = Math.min(W, document.documentElement.clientWidth - r.left); // the map goes a little past the window
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      // Same fit as the SVG (xMidYMid meet).
+      s = Math.min(W / VW, H / VH);
+      ox = (W - VW * s) / 2;
+      oy = (H - VH * s) / 2;
+    };
+    const X = (x: number) => ox + x * s;
+    const Y = (y: number) => oy + y * s;
+    const R = (r: number, min = 0.75) => r * Math.max(s, min);
+
+    let seed = 7;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+    const pick = <T,>(arr: T[]) => arr[Math.floor(rand() * arr.length)];
+
+    const links: Link[] = [];
+    const trips: Trip[] = [];
+    const hits: number[] = editions.map(() => -99); // time of the last arrival, per edition
+    const arrivals: number[] = editions.map(() => 0); // arrivals in the current spotlight
+    const maxLinks = () => (W < 600 ? 14 : 26);
+    const tripsPerCity = () => (focus >= 0 ? (W < 600 ? 5 : 8) : W < 600 ? 8 : 14);
+    const cycle = editions.length * PHASE + HOLD + FADE;
+
+    function curve(x1: number, y1: number, x2: number, y2: number, bend: number) {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const dx = x2 - x1, dy = y2 - y1;
+      return { cx: mx - dy * bend, cy: my + dx * bend };
+    }
+    function pointOn(x1: number, y1: number, cx: number, cy: number, x2: number, y2: number, t: number) {
+      const u = 1 - t;
+      return { x: u * u * x1 + 2 * u * t * cx + t * t * x2, y: u * u * y1 + 2 * u * t * cy + t * t * y2 };
+    }
+    // Draws the part of a quadratic curve between t=a and t=b.
+    function partial(x1: number, y1: number, cx: number, cy: number, x2: number, y2: number, a: number, b: number) {
+      if (b <= a) return;
+      const steps = Math.max(4, Math.ceil(22 * (b - a)));
+      ctx!.beginPath();
+      for (let k = 0; k <= steps; k++) {
+        const t = a + (b - a) * (k / steps);
+        const p = pointOn(x1, y1, cx, cy, x2, y2, t);
+        if (k === 0) ctx!.moveTo(X(p.x), Y(p.y));
+        else ctx!.lineTo(X(p.x), Y(p.y));
+      }
+      ctx!.stroke();
+    }
+    const env = (t: number, a = 0.18, b = 0.3) => (t < a ? t / a : t > 1 - b ? Math.max(0, (1 - t) / b) : 1);
+    function glowDot(x: number, y: number, r: number, rgb: string, a: number) {
+      const g = ctx!.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${rgb},${a})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx!.fillStyle = g;
+      ctx!.beginPath(); ctx!.arc(x, y, r, 0, Math.PI * 2); ctx!.fill();
+    }
+
+    function spawnLink(t0: number) {
+      const a = Math.floor(rand() * people.length);
+      const b = rand() < 0.14 && far[a].length ? pick(far[a]) : pick(near[a]);
+      links.push({ a, b, t0, dur: 3.4 + rand() * 3, bend: (rand() - 0.5) * 0.45 });
+    }
+    // Participants leave from different regions, not from next door.
+    function spawnTrips(k: number, now: number) {
+      const c = at(k);
+      const used = new Set<number>();
+      const pool = people.map((p, i) => ({ i, d: dist(p, c), r: p.r })).filter((o) => o.d > 80);
+      for (let n = 0; n < tripsPerCity() && pool.length; n++) {
+        let o = pick(pool);
+        for (let tries = 0; tries < 10 && used.has(o.r); tries++) o = pick(pool);
+        used.add(o.r);
+        trips.push({
+          from: o.i, ed: k, arrived: false,
+          // All trips leave within 1.6 s and land well before the next city lights up (PHASE),
+          // so every trail always points to the city in the spotlight.
+          t0: now + 0.1 + (n / tripsPerCity()) * 1.3 + rand() * 0.15,
+          dur: 0.95 + o.d / 800 + rand() * 0.2,
+          bend: (rand() < 0.5 ? -1 : 1) * (0.06 + rand() * 0.1),
+        });
+      }
+      arrivals[k] = 0;
+    }
+
+    let hoverPlace = -1;
+    let hoverRegion = -1;
+    let lastPhase = -1;
+    let cycleStart = 0;
+    let lastNow = 0;
+
+    function state(now: number) {
+      const t = now - cycleStart;
+      if (focus >= 0) return { t: 1e6, phase: focus, fading: 0 };
+      const phase = Math.min(editions.length - 1, Math.floor(t / PHASE));
+      const end = editions.length * PHASE + HOLD;
+      return { t, phase, fading: t > end ? Math.min(1, (t - end) / FADE) : 0 };
+    }
+
+    type Box = [number, number, number, number];
+    const boxes: Box[] = []; // labels drawn in this frame, so that they never overlap
+    function label(x: number, y: number, text: string, rgb: string, alpha: number, strong = true) {
+      const size = Math.max(11.5, 15 * s);
+      ctx!.font = `${strong ? 600 : 500} ${size}px "IBM Plex Sans", system-ui, sans-serif`;
+      const w = ctx!.measureText(text).width + 14, h = size + 9;
+      const spots: Box[] = [
+        [x + 13, y - h - 3, w, h], [x - w - 13, y - h - 3, w, h],
+        [x + 13, y + 4, w, h], [x - w - 13, y + 4, w, h],
+        [x - w / 2, y - h - 15, w, h], [x - w / 2, y + 15, w, h],
+        [x + 13, y - h / 2, w, h], [x - w - 13, y - h / 2, w, h],
+      ];
+      const free = ([a, b, c, d]: Box) => a > 2 && a + c < right - 2 && b > 2 && b + d < H - 2 && !boxes.some(([e, f, g, i]) => a < e + g && e < a + c && b < f + i && f < b + d);
+      const spot = spots.find(free);
+      if (!spot && !strong) return; // no room: better no label than two on top of each other
+      const [bx, by] = spot || spots[0];
+      boxes.push([bx, by, w, h]);
+      ctx!.fillStyle = `rgba(22,17,14,${0.78 * alpha})`;
+      ctx!.beginPath(); ctx!.roundRect(bx, by, w, h, 6); ctx!.fill();
+      ctx!.fillStyle = `rgba(${rgb},${alpha})`;
+      ctx!.textBaseline = 'middle';
+      ctx!.fillText(text, bx + 7, by + h / 2 + 0.5);
+    }
+
+    // Regions light up with their editions (CSS transitions do the rest).
+    let litKey = '';
+    function lightRegions(phase: number, fading: number) {
+      const key = fading ? 'off' : `${phase}/${hoverRegion}`;
+      if (key === litKey) return;
+      litKey = key;
+      regions.forEach((r, i) => {
+        const done = !fading && r.e.some((k) => k <= phase);
+        paths[i].classList.toggle('lit', done);
+        paths[i].classList.toggle('spot', !fading && r.e.includes(phase));
+        paths[i].classList.toggle('hover', i === hoverRegion);
+      });
+    }
+
+    function draw(now: number, still = false) {
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx!.clearRect(0, 0, W, H);
+      ctx!.lineCap = 'round';
+      boxes.length = 0;
+
+      const { t, phase, fading } = still ? { t: 1e9, phase: last, fading: 0 } : state(now);
+      const litAlpha = 1 - fading;
+      lightRegions(phase, fading);
+
+      // Links between young researchers: soft lines that fade in and out, with no moving spark,
+      // so that the only bright, moving trails are the trips to the city in the spotlight.
+      const lit = new Map<number, number>(); // researcher -> brightness 0..1
+      const light = (i: number, a: number) => lit.set(i, Math.max(lit.get(i) || 0, a));
+      ctx!.lineWidth = 1;
+      for (let i = links.length - 1; i >= 0; i--) {
+        const L = links[i];
+        const u = still ? 0.55 : (now - L.t0) / L.dur;
+        if (u >= 1) { links.splice(i, 1); continue; }
+        if (u < 0) continue;
+        const A = people[L.a], B = people[L.b];
+        const { cx, cy } = curve(A.x, A.y, B.x, B.y, L.bend);
+        const al = env(u, 0.3, 0.35);
+        ctx!.strokeStyle = `rgba(${SAND},${0.17 * al})`;
+        partial(A.x, A.y, cx, cy, B.x, B.y, 0, 1);
+        light(L.a, 0.3 * al);
+        light(L.b, 0.3 * al);
+      }
+
+      // Route through the editions so far.
+      for (let k = 1; k <= phase; k++) {
+        const a = at(k - 1), b = at(k);
+        if (a === b) continue;
+        const grow = still || focus >= 0 ? 1 : Math.min(1, Math.max(0, (t - k * PHASE) / 1.2));
+        if (grow <= 0) continue;
+        const { cx, cy } = curve(a.x, a.y, b.x, b.y, 0.16);
+        const age = phase - k; // older legs of the route are fainter
+        ctx!.strokeStyle = `rgba(${AMBER},${(focus >= 0 ? 0.3 : 0.62) * Math.max(0.35, 1 - age * 0.12) * litAlpha})`;
+        ctx!.lineWidth = focus >= 0 ? 1.1 : 1.5;
+        ctx!.setLineDash(editions[k].up ? [5, 6] : []);
+        partial(a.x, a.y, cx, cy, b.x, b.y, 0, grow);
+        ctx!.setLineDash([]);
+      }
+
+      // Participants travelling to the city in the spotlight: the origin lights up and pulses,
+      // a spark with a fading trail follows the arc, the trail slides into the city on arrival.
+      for (let i = trips.length - 1; i >= 0; i--) {
+        const T = trips[i];
+        const u = (now - T.t0) / T.dur;
+        if (u < 0) continue;
+        const after = (now - T.t0 - T.dur) / LAND; // 0..1 while landing
+        if (after >= 1) { trips.splice(i, 1); continue; }
+        const A = people[T.from], C = at(T.ed);
+        const { cx, cy } = curve(A.x, A.y, C.x, C.y, T.bend);
+        const rgb = editions[T.ed].up ? ORANGE : SAND;
+        if (u < 0.35) {
+          const w = u / 0.35;
+          ctx!.strokeStyle = `rgba(${rgb},${0.8 * (1 - w)})`;
+          ctx!.lineWidth = 1.4;
+          ctx!.beginPath(); ctx!.arc(X(A.x), Y(A.y), R(3 + w * 9), 0, Math.PI * 2); ctx!.stroke();
+        }
+        light(T.from, u < 1 ? 1 : Math.max(0, 1 - after));
+        const head = Math.min(1, u);
+        const tail = u < 1 ? Math.max(0, head - TRAIL) : 1 - TRAIL * (1 - after);
+        const mid = Math.max(tail, head - TRAIL * 0.4);
+        ctx!.lineWidth = 1.1;
+        ctx!.strokeStyle = `rgba(${rgb},0.25)`;
+        partial(A.x, A.y, cx, cy, C.x, C.y, tail, mid);
+        ctx!.lineWidth = 1.8;
+        ctx!.strokeStyle = `rgba(${rgb},0.8)`;
+        partial(A.x, A.y, cx, cy, C.x, C.y, mid, head);
+        if (u < 1) {
+          const p = pointOn(A.x, A.y, cx, cy, C.x, C.y, head);
+          glowDot(X(p.x), Y(p.y), R(9), ORANGE, 0.6);
+          ctx!.fillStyle = 'rgba(255,255,255,0.95)';
+          ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), R(2.2), 0, Math.PI * 2); ctx!.fill();
+        } else if (!T.arrived) {
+          T.arrived = true;
+          hits[T.ed] = now;
+          arrivals[T.ed]++;
+        }
+      }
+
+      // Young researchers: a soft glow on the ones that are connecting or travelling.
+      const tw = now * 1.3;
+      for (let i = 0; i < people.length; i++) {
+        const p = people[i];
+        const on = lit.get(i) || 0;
+        const x = X(p.x), y = Y(p.y);
+        if (on > 0.05) glowDot(x, y, R(9), SAND, 0.45 * on);
+        const a = 0.42 + 0.16 * Math.sin(tw + p.ph) + 0.5 * on;
+        ctx!.fillStyle = `rgba(${CREAM},${Math.min(1, a)})`;
+        ctx!.beginPath(); ctx!.arc(x, y, R(1.5 + 1.1 * on), 0, Math.PI * 2); ctx!.fill();
+      }
+
+      // Workshop cities. A place with several editions keeps a ring for each one.
+      const labels: (() => void)[] = [];
+      places.forEach((c, pi) => {
+        const mine = editions.map((e, k) => ({ e, k })).filter((o) => o.e.p === pi && o.k <= phase);
+        if (!mine.length) {
+          // Not reached yet: the ring of the legend, so that a visitor sees at once where to point.
+          if (focus < 0 && pi !== hoverPlace) {
+            ctx!.strokeStyle = `rgba(${ORANGE},0.75)`;
+            ctx!.lineWidth = 1.4;
+            ctx!.beginPath(); ctx!.arc(X(c.x), Y(c.y), R(4.2), 0, Math.PI * 2); ctx!.stroke();
+          }
+          return;
+        }
+        const cur = mine[mine.length - 1];
+        const since = still ? 99 : focus >= 0 ? 99 : t - cur.k * PHASE;
+        const isFocus = focus >= 0 && cur.k === focus;
+        const spot = isFocus ? !still : focus < 0 && !still && cur.k === phase && fading === 0;
+        const up = cur.e.up;
+        const cx = X(c.x), cy = Y(c.y);
+        const base = R(4.2);
+        const a = focus >= 0 && !isFocus ? 0.55 : litAlpha;
+        const rgb = up ? ORANGE : AMBER;
+        // Brighter as participants arrive.
+        const fill = spot ? Math.min(1, 0.4 + arrivals[cur.k] / tripsPerCity()) : 0.45;
+        glowDot(cx, cy, base * (4 + 2.5 * fill), ORANGE, 0.7 * fill * a);
+        for (let n = 1; n < mine.length; n++) {
+          ctx!.strokeStyle = `rgba(${AMBER},${0.5 * a})`;
+          ctx!.lineWidth = 1.1;
+          ctx!.beginPath(); ctx!.arc(cx, cy, base * (1.15 + n * 0.75), 0, Math.PI * 2); ctx!.stroke();
+        }
+        if (up) {
+          const pulse = still ? 0.5 : 0.5 + 0.5 * Math.sin(now * 3);
+          ctx!.strokeStyle = `rgba(${ORANGE},${(0.55 + 0.45 * pulse) * a})`;
+          ctx!.lineWidth = 1.7;
+          ctx!.setLineDash([3, 4]);
+          ctx!.beginPath(); ctx!.arc(cx, cy, base * (2.6 + pulse), 0, Math.PI * 2); ctx!.stroke();
+          ctx!.setLineDash([]);
+        }
+        // A ring for each arrival.
+        const h = now - hits[cur.k];
+        if (h < 0.7 && !still) {
+          const w = h / 0.7;
+          ctx!.strokeStyle = `rgba(${rgb},${0.85 * (1 - w) * a})`;
+          ctx!.lineWidth = 1.5;
+          ctx!.beginPath(); ctx!.arc(cx, cy, base * (1.4 + w * 3.5), 0, Math.PI * 2); ctx!.stroke();
+        }
+        ctx!.fillStyle = `rgba(${rgb},${a})`;
+        ctx!.beginPath(); ctx!.arc(cx, cy, base * 0.95, 0, Math.PI * 2); ctx!.fill();
+        ctx!.fillStyle = `rgba(255,255,255,${a})`;
+        ctx!.beginPath(); ctx!.arc(cx, cy, base * 0.4, 0, Math.PI * 2); ctx!.fill();
+        const text = up ? `${cur.e === nextEdition ? 'Next' : 'Upcoming'} · ${cur.e.city} ${cur.e.year}` : `${cur.e.city} ${cur.e.year}`;
+        if (pi === hoverPlace) return; // its card is open
+        if (isFocus || spot) labels.unshift(() => label(cx, cy, text, up ? ORANGE : '255,255,255', a * Math.min(1, since / 0.4)));
+        else if (still && focus < 0) {
+          const years = mine.map((o) => o.e.year).join(', ');
+          labels.push(() => label(cx, cy, up ? text : `${cur.e.city} ${years}`, up ? ORANGE : '255,255,255', 0.9, false));
+        }
+      });
+      labels.forEach((f) => f());
+
+      // Region under the pointer.
+      if (hoverRegion >= 0 && hoverPlace < 0) {
+        const r = regions[hoverRegion];
+        const text = r.n ? `${r.name} · ${r.n} ${r.n === 1 ? 'workshop' : 'workshops'}` : `${r.name} · no workshop yet`;
+        label(X(r.x), Y(r.y), text, r.n ? AMBER : CREAM, 0.95);
+      }
+    }
+
+    function setNow(k: number) {
+      if (!nowEl) return;
+      const e = editions[k];
+      nowEl.textContent = e ? (e.up ? `${e === nextEdition ? 'Next' : 'Upcoming'} workshop · ${e.city} ${e.year}` : `Workshop ${k + 1} of ${held} · ${e.city} ${e.year}`) : '';
+    }
+
+    // When the animation is paused (hero out of view, other tab) the clock of the animation is
+    // paused too, so it resumes exactly where it stopped instead of jumping ahead.
+    function shift(dt: number) {
+      cycleStart += dt;
+      for (const L of links) L.t0 += dt;
+      for (const T of trips) T.t0 += dt;
+      for (let k = 0; k < hits.length; k++) hits[k] += dt;
+    }
+
+    let running = false;
+    let raf = 0;
+    const clock = () => performance.now() / 1000;
+    function frame() {
+      const now = clock();
+      if (lastNow && now - lastNow > 0.25) shift(now - lastNow - 1 / 60);
+      lastNow = now;
+      if (focus >= 0) {
+        // Waves of participants to the focus city, one every PHASE seconds.
+        const wave = Math.floor((now - cycleStart) / PHASE);
+        if (wave !== lastPhase) { lastPhase = wave; spawnTrips(focus, now); }
+      } else {
+        if (state(now).t > cycle) {
+          // New round: the last arrivals finish on their own, the cities switch off.
+          cycleStart = now;
+          lastPhase = -1;
+        }
+        const { phase } = state(now);
+        if (phase !== lastPhase) {
+          lastPhase = phase;
+          spawnTrips(phase, now);
+          setNow(phase);
+        }
+      }
+      while (links.length < maxLinks()) spawnLink(now);
+      draw(now);
+      if (running) raf = requestAnimationFrame(frame);
+    }
+    const start = () => {
+      if (running || reduce) return;
+      running = true;
+      raf = requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+    const redraw = () => { if (reduce) draw(0, true); };
+
+    resize();
+    if (reduce) {
+      for (let i = 0; i < maxLinks(); i++) spawnLink(0);
+      draw(0, true);
+      if (nowEl) nowEl.textContent = `${held} workshops since ${editions[0].year}`;
+    } else {
+      cycleStart = clock();
+      // Start with a network already alive, at different stages.
+      for (let i = 0; i < maxLinks(); i++) spawnLink(cycleStart - rand() * 3);
+      start();
+    }
+
+    new ResizeObserver(() => { resize(); redraw(); }).observe(stage);
+    const io = new IntersectionObserver((e) => (e[0].isIntersecting && !document.hidden ? start() : stop()));
+    io.observe(stage);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+    // Region under the pointer (mouse only: on touch screens the cities are enough).
+    const hero = stage.closest<HTMLElement>('.hero-net') || stage;
+    let queued = false;
+    hero.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType !== 'mouse' || queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const r = stage.getBoundingClientRect();
+        const pt = stage.querySelector('svg')!.createSVGPoint();
+        pt.x = (ev.clientX - r.left - ox) / s;
+        pt.y = (ev.clientY - r.top - oy) / s;
+        const overText = (ev.target as HTMLElement).closest?.('.hero-net-text a, .hero-net-text h1, .hero-net-text p');
+        const k = overText ? -1 : paths.findIndex((p) => p.isPointInFill(pt));
+        if (k !== hoverRegion) { hoverRegion = k; redraw(); }
+      });
+    });
+    hero.addEventListener('pointerleave', () => { hoverRegion = -1; redraw(); });
+
+    // City buttons: the card opens on hover and keyboard focus (CSS) and stays open on click or tap.
+    const pins = Array.from(document.querySelectorAll<HTMLElement>('.net-pins .pin'));
+    const setOpen = (pin: HTMLElement | null) => {
+      pins.forEach((p) => {
+        p.classList.toggle('open', p === pin);
+        p.querySelector('button')!.setAttribute('aria-expanded', String(p === pin));
+      });
+    };
+    // Every card opens next to its city, where it hides no other city, mostly over the sea:
+    // the first position with the lowest penalty wins.
+    const GAP = 19;
+    const gaps = matchMedia('(hover: none)').matches ? [GAP, 2 * GAP] : [GAP]; // a finger does not have to follow the way to the card
+    const text = hero.querySelector<HTMLElement>('.hero-net-text');
+    const header = document.querySelector<HTMLElement>('header');
+    const place = (pin: HTMLElement) => {
+      const card = pin.querySelector<HTMLElement>('.pin-card')!;
+      const [w, h] = [card.offsetWidth, card.offsetHeight];
+      const at = pin.getBoundingClientRect();
+      const h0 = hero.getBoundingClientRect();
+      const top = Math.max(h0.top, header ? header.getBoundingClientRect().bottom : 0) + 4;
+      const right = document.documentElement.clientWidth - 8;
+      const others = pins.filter((p) => p !== pin).map((p) => p.querySelector('button')!.getBoundingClientRect());
+      const words = [...(text?.children ?? [])].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
+      const hits = (x: number, y: number, r: DOMRect, m: number) => x < r.right - m && x + w > r.left + m && y < r.bottom - m && y + h > r.top + m;
+      let best = { x: GAP, y: -h / 2, bad: Infinity };
+      const beside = [GAP, -GAP - w].flatMap((x) => [-h / 2, 14 - h, -14].map((y) => [x, y]));
+      const touching = (x: number) => Math.min(-14, Math.max(14 - w, x)); // never away from the city
+      const aboveBelow = [-w / 2, -w * 0.85, -w * 0.15, touching(8 - at.left), touching(right - w - at.left)];
+      const spots = [...beside, ...gaps.flatMap((g) => aboveBelow.flatMap((x) => [[x, -g - h], [x, g]]))];
+      spots.forEach(([x, y], i) => {
+        const X = at.left + x;
+        const Y = at.top + y;
+        const out = Math.max(0, 8 - X) + Math.max(0, X + w - right) + Math.max(0, top - Y) + Math.max(0, Y + h - h0.bottom + 8);
+        const bad = i + (out ? 200 + out * 5 : 0) + others.filter((r) => hits(X, Y, r, 3)).length * 100 + (words.some((r) => hits(X, Y, r, 0)) ? 60 : 0);
+        if (bad < best.bad) best = { x, y, bad };
+      });
+      card.style.left = `${best.x}px`;
+      card.style.top = `${best.y}px`;
+      card.classList.add('placed');
+    };
+    pins.forEach(place);
+    document.fonts?.ready.then(() => pins.forEach(place));
+    addEventListener('resize', () => pins.forEach(place));
+
+    pins.forEach((pin) => {
+      const k = Number(pin.dataset.place);
+      pin.querySelector('button')!.addEventListener('click', () => { place(pin); setOpen(pin.classList.contains('open') ? null : pin); });
+      const on = () => { place(pin); hoverPlace = k; redraw(); };
+      const off = () => { if (hoverPlace === k && !pin.matches(':hover, :focus-within')) hoverPlace = -1; redraw(); };
+      pin.addEventListener('pointerenter', on);
+      pin.addEventListener('focusin', on);
+      pin.addEventListener('pointerleave', () => setTimeout(off));
+      pin.addEventListener('focusout', () => setTimeout(off));
+    });
+    document.addEventListener('click', (ev) => {
+      if (!(ev.target as HTMLElement).closest('.pin')) setOpen(null);
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Escape') return;
+      setOpen(null);
+      (document.activeElement as HTMLElement | null)?.closest('.pin') && (document.activeElement as HTMLElement).blur();
+    });
+  }
+</script>

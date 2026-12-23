@@ -1,0 +1,59 @@
+---
+// One page per opportunity, from src/content/opportunities/.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { site, url, today, formatDate } from '../../lib/data';
+import { countdown } from '../../lib/dates';
+import { opportunities, type Opportunity } from '../../lib/opportunities';
+
+export function getStaticPaths() {
+  return opportunities.map((o) => ({ params: { slug: o.slug } }));
+}
+const o = opportunities.find((x) => x.slug === Astro.params.slug) as Opportunity;
+const { Content } = o;
+const soon = countdown(today, o.last);
+const where = [o.institution, o.place].filter(Boolean).join(' · ');
+// Two calls with the same title and institution: the date tells them apart in the title of the page.
+const short = (x: Opportunity) => `${x.title} · ${x.institution.split(',')[0]}`;
+const twin = opportunities.some((x) => x !== o && short(x) === short(o));
+---
+<Base title={short(o) + (twin ? ` (${formatDate(o.deadline || o.posted)})` : '')} description={`${o.type} position at ${o.institution}${o.place ? `, ${o.place}` : ''}${o.deadline ? `. Deadline: ${formatDate(o.deadline)}` : ''}.`}>
+  <article class="opp-page" data-last={o.last} class:list={{ 'is-closed': !o.open }}>
+    <header class="page-head">
+      <p class="crumbs-plain"><a href={url('opportunities/')}>Opportunities</a> / {o.type}</p>
+      <h1>{o.title}</h1>
+      <p class="opp-page-where">{where}</p>
+      <div class="closed-note callout">
+        <Icon name="info" />
+        <div>
+          <p><strong>{o.deadline ? `This call closed on ${formatDate(o.last)}.` : `This call was posted on ${formatDate(o.posted)} without a deadline, and it is no longer listed as open.`}</strong></p>
+          <p>It stays here as an archive. See the <a href={url('opportunities/')}>open calls</a>.</p>
+        </div>
+      </div>
+    </header>
+    <div class="ws-layout" style="margin-top:0">
+      <div class="prose opp-body" lang={o.lang}>
+        {o.lang === 'it' && <p lang="en"><em>The text of this call is in Italian.</em></p>}
+        <Content />
+      </div>
+      <aside class="ws-aside">
+        <div class="card opp-facts">
+          <h2>In short</h2>
+          <dl>
+            <div><dt>Type</dt><dd>{o.type}</dd></div>
+            <div><dt>Institution</dt><dd>{o.institution}</dd></div>
+            {o.place && <div><dt>Place</dt><dd>{o.place}</dd></div>}
+            {o.contract && <div><dt>Contract</dt><dd>{o.contract}</dd></div>}
+            <div><dt>Deadline</dt><dd>{o.deadline ? <>{formatDate(o.deadline)}{o.deadline_note && <>, {o.deadline_note}</>} <span class="pill gold" data-countdown hidden={!soon}>{soon}</span></> : o.deadline_note || 'Not given'}</dd></div>
+            <div><dt>Posted</dt><dd>{formatDate(o.posted)}</dd></div>
+          </dl>
+          {o.apply && <a class="btn btn-primary opp-apply" href={o.apply} rel="noopener">{o.apply.startsWith('mailto:') ? 'Write to apply' : 'Go to the call'} <Icon name="external" /></a>}
+        </div>
+        <div class="card">
+          <h2>Share</h2>
+          <p style="font-size:.93rem">Do you know about another position? <a href={site.opportunity_form} rel="noopener">Fill in the form</a> or write to the <a href={site.mailing_list} rel="noopener">mailing list</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>

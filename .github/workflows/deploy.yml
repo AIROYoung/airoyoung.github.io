@@ -1,0 +1,56 @@
+# Builds the site with Astro and publishes it on GitHub Pages:
+# - at every push to main;
+# - every night, a few minutes after midnight in Italy, so that the calls that have just expired
+#   move to the archive, and the workshops and the conferences that are over move to the past ones.
+# One-time setup in the repository: Settings → Pages → Source: "GitHub Actions".
+#
+# GitHub turns the nightly run off when a public repository has no commits for 60 days, and warns only
+# the user who last changed the `cron` line: press "Enable workflow" in the Actions tab, or commit a
+# change to the `cron` line (an ordinary commit may not be enough).
+# Expired calls are hidden in any case, because the browser of the visitor checks the dates too.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 23 * * *' # 00:17 in winter, 01:17 in summer (the time is in UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          # Trial version: it says "Draft" on every page and search engines ignore it.
+          # Delete these lines when the site moves to airoyoung.airo.org.
+          PREVIEW: '1'
+          SITE_URL: https://airoyoung.github.io
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

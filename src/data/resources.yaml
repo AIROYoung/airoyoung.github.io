@@ -1,0 +1,47 @@
+# Useful resources for OR practice and OR-related web pages.
+- title: Forums
+  icon: users
+  items:
+    - name: EURO WISDOM Forum
+      url: https://www.euro-online.org/web/pages/1654/wisdom
+    - name: OR Stack Exchange
+      url: https://or.stackexchange.com
+- title: Tutorials
+  icon: cap
+  items:
+    - name: Small CPLEX C++ API Tutorial
+      url: https://github.com/alberto-santini/cplex_example
+    - name: Practical Deep Learning
+      url: https://course.fast.ai/
+- title: Related projects
+  icon: handshake
+  items:
+    - name: ROAR – Real Applications of Operations Research
+      url: https://sites.google.com/view/progettoroar/home
+      text: In Italian.
+    - name: Virtual/Online Academic Seminars and Conferences
+      url: https://akazachk.github.io/seminars/
+      text: Community-run page maintained by A.M. Kazachkov.
+- title: YouTube channels
+  icon: play
+  items:
+    - name: Subject to
+      url: https://www.youtube.com/@Subjectto_
+      text: YouTube channel by Anand Subramanian (UFPB, Brazil) with interviews with many leading experts in Operations Research, Combinatorial Optimization and Logistics.
+    - name: ROAR
+      url: https://www.youtube.com/@ROARproject
+      text: Italian YouTube channel maintained by the ROAR team (Gabriella Colajanni, Alessandro Gobbi, Alice Raffaele and Eugenia Taranto), illustrating several real-world applications of OR.
+- title: Blogs about Operations Research
+  icon: web
+  items:
+    - name: Thiago Serra’s blog
+      url: https://thiagoserra.com/blog/
+      text: With a list of PhD schools.
+    - name: Anna Nagurney’s blog
+      url: https://annanagurney.blogspot.com/
+    - name: Punk Rock OR
+      url: https://punkrockor.com/
+      text: A blog by Laura Albert.
+    - name: OR in an OB World
+      url: https://orinanobworld.blogspot.com/
+      text: A blog with a lot of useful articles by Paul Rubin.

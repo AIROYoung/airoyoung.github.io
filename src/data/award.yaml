@@ -1,0 +1,199 @@
+# AIROYoung Dissertation Award (AYDA).
+# New edition: add a block at the top of `editions` and update `call`.
+intro:
+  - >-
+    The **AIROYoung Dissertation Award** (AYDA) is awarded every year for the best doctoral thesis in
+    Operations Research defended at an Italian university.
+
+steps:
+  - title: Two rounds of review
+    text: >-
+      A committee of Italian OR professors evaluates the theses: pertinence, scientific contribution, impact and
+      writing quality. A second committee compares them and takes the publications into account.
+  - title: The final at ODS
+    text: >-
+      The finalists, four at most, present their theses in a special session of
+      [ODS](https://www.airoconference.it/ods2027/), the annual conference of AIRO, in front of a third committee.
+  - title: The prize
+    text: >-
+      The thesis with the highest overall score wins and is announced at the conference. Every finalist receives a
+      certificate, the winner also a cash prize.
+
+contact: ayda_airoyoung@outlook.com
+
+call:
+  year: 2026
+  title: Call for applications 2026
+  deadline: '2026-04-30'
+  text:
+    - >-
+      For the best doctoral thesis in Operations Research defended at an Italian university between 1 June 2025 and
+      31 May 2026. Candidates must be AIRO members for 2026 or 2027; the winner receives € 500.
+    - The next call will be announced here and on the [mailing list](https://groups.google.com/g/airo-young).
+  document: /assets/files/AYDA-2026-call.pdf
+
+calls:
+  - label: Call for applications 2025 (PDF)
+    href: /assets/files/AYDA-2025-call.pdf
+
+editions:
+  # finalists_label replaces the words "The other finalists": here, the speakers of the award session of ODS 2026.
+  # To add when available: photo, group_photo, report and scores.
+  - year: 2026
+    edition: 5
+    winner: Francesca Da Ros
+    affiliation: University of Udine
+    thesis: 'Chronicles on Metaheuristic Optimization: Components, Applications, and Large Language Models'
+    thesis_url: https://air.uniud.it/handle/11390/1333045
+    supervisors: Luca Di Gaspero
+    text:
+      - >-
+        Announced on 10 September 2026 at [ODS 2026](https://www.airoconference.it/ods2026/), in Galzignano Terme. Read the news of the
+        [University of Udine](https://qui.uniud.it/ateneo/ricerca-operativa-premiata-francesca-da-ros-per-la-miglior-tesi-di-dottorato-italiana/)
+        (in Italian).
+    finalists_label: The other theses of the award session at ODS 2026
+    finalists:
+      - name: Martina Doneda
+        affiliation: Politecnico di Milano
+        thesis: 'On data and decision-making: perspectives from healthcare applications considering representativeness and analytical scope'
+        thesis_url: https://www.politesi.polimi.it/handle/10589/241777
+        supervisors: Giuliana Carello and Ettore Lanzarone
+      - name: Ilaria Salvadori
+        affiliation: University of Siena
+        thesis: Combinatorial models and algorithms for resource allocation problems in healthcare management and logistics
+        thesis_url: https://usiena-air.unisi.it/handle/11365/1312114
+        supervisors: Alessandro Agnetis and Marco Pranzo
+      - name: Francesco Stranieri
+        affiliation: Politecnico di Torino
+        thesis: Advancing Supply Chain Inventory Management through Mathematical and Deep Reinforcement Learning Approaches
+        thesis_url: https://iris.polito.it/handle/11583/3001920
+        supervisors: Fabio Stella and Chaaben Kouki
+  - year: 2025
+    edition: 4
+    winner: Andrea Brilli
+    affiliation: Sapienza University of Rome
+    thesis: 'Derivative-Free Optimization: worst-case complexity for Line-Search methods and a Mixed Penalty-Barrier approach'
+    thesis_url: https://iris.uniroma1.it/retrieve/31f5456f-de40-4720-a349-ac7336f9a76c/Tesi_dottorato_Brilli.pdf
+    supervisors: Giampaolo Liuzzi
+    photo: /assets/images/ayda/2025-winner.webp
+    photo_alt: Andrea Brilli receives the AYDA 2025
+    group_photo: /assets/images/ayda/2025-group.webp
+    group_alt: 'From left to right: Alberto Boggio Tomasaz, Davide Croci, Andrea Brilli and Daniele Patria (AYDA finalists)'
+    text:
+      - >-
+        98 points, 8.5 of which for the presentation at ODS 2025. There were 8 applications and 22 referees; before the
+        final, the average score was 79.5 out of 100. Jury of the final: Alessandro Agnetis (University of Siena), Sara
+        Mattia (CNR), Mauro Passacantando (University of Milano-Bicocca) and Elena Tanfani (University of Genoa).
+    finalists:
+      - name: Alberto Boggio Tomasaz
+        affiliation: University of Milan
+        thesis: Optimisation and Interdiction Problems for Network Safety
+        thesis_url: https://air.unimi.it/retrieve/5e2e60ae-14f4-4507-acb7-03aed22a72d1/phd_unimi_R13472.pdf
+        supervisors: Roberto Cordone
+      - name: Davide Croci
+        affiliation: Politecnico di Milano
+        thesis: Advanced optimization algorithms for last-mile logistics
+        thesis_url: https://www.politesi.polimi.it/handle/10589/238257
+        supervisors: Ola Jabali and Federico Malucelli
+      - name: Daniele Patria
+        affiliation: Sapienza University of Rome
+        thesis: 'Multiobjective integer and mixed-integer non-linear programming: exact approaches and applications'
+        thesis_url: https://iris.uniroma1.it/retrieve/d7beee4f-b6a3-45c1-b96c-cf832ec950be/Tesi_dottorato_Patria.pdf
+        supervisors: Giampaolo Liuzzi and Marianna De Santis
+    report: /assets/files/AYDA-2025-report.pdf
+  - year: 2024
+    edition: 3
+    winner: Alice Calamita
+    affiliation: Sapienza University of Rome
+    thesis: 'Location problems with covering constraints: models and solution approaches for the telecommunications'
+    thesis_url: https://iris.uniroma1.it/retrieve/d2f831b1-fe7b-4a0e-8864-f5daecf2365e/Tesi_dottorato_Calamita.pdf
+    supervisors: Laura Palagi
+    photo: /assets/images/ayda/2024-winner.webp
+    photo_alt: Alice Calamita receives the AYDA 2024
+    group_photo: /assets/images/ayda/2024-group.webp
+    group_alt: 'From left to right: Elena Rener, Pierluigi Mansueto, Alice Calamita and Roberto Maria Rosati (AYDA finalists)'
+    text:
+      - >-
+        99.375 points, 3 of which for the presentation at ODS 2024. Before the final, 34 expert reviewers evaluated 16
+        theses in two rounds; the average score was 81.73 out of 100.
+    finalists:
+      - name: Pierluigi Mansueto
+        affiliation: University of Florence
+        thesis: Pareto Front Reconstruction of Multi-Objective Optimization Problems
+        thesis_url: https://flore.unifi.it/retrieve/9b40e7bf-1fa0-40ef-a5dc-fb8ca9303f15/PhD-Thesis_Mansueto.pdf
+        supervisors: Fabio Schoen and Marco Sciandrone
+      - name: Elena Rener
+        affiliation: Politecnico di Torino
+        thesis: Single Machine Rescheduling for New Orders. Properties, complexity and solution algorithms
+        thesis_url: https://iris.polito.it/retrieve/handle/11583/2986272/065cf0ae-c71c-47f6-bbe7-e5cadf5c30ff/conv_phd_polito_thesis_final.pdf
+        supervisors: Fabio Salassa and Vincent T’kindt
+      - name: Roberto Maria Rosati
+        affiliation: University of Udine
+        thesis: Multi-Neighborhood Search for Combinatorial Optimization
+        thesis_url: https://air.uniud.it/retrieve/762a80c1-e71e-4d4c-ad30-8e9dd864a98f/Tesi_Rosati_2024-02-16.pdf
+        supervisors: Andrea Schaerf
+    report: /assets/files/AYDA-2024-report.pdf
+  - year: 2023
+    edition: 2
+    winner: Riccardo Giusti
+    affiliation: Politecnico di Torino
+    thesis: Optimization-based integration platform for Synchromodal Logistics
+    thesis_url: https://iris.polito.it/handle/11583/2972832
+    supervisors: Claudio Demartini, Roberto Tadei and Daniele Manerba
+    photo: /assets/images/ayda/2023-winner.webp
+    photo_alt: Riccardo Giusti receives the AYDA 2023 from Lorenzo Peirano, coordinator of the AIROYoung board in 2023
+    group_photo: /assets/images/ayda/2023-group.webp
+    group_alt: 'From left to right: Alberto Locatelli (AYDA finalist), Lorenzo Peirano (AIROYoung coordinator), Riccardo Giusti (AYDA finalist), Georgia Fargetta (AYDA finalist), Henri Lefebvre (AYDA finalist) and Alice Raffaele (AIROYoung coordinator)'
+    text:
+      - >-
+        94 points, 3 of which for the presentation at ODS 2023. Before the final, 21 expert reviewers evaluated 10
+        theses in two rounds; the average score was 84.06 out of 100.
+    finalists:
+      - name: Georgia Fargetta
+        affiliation: University of Catania
+        thesis: Variational inequality and metaheuristic approaches to model and investigate the agents’ strategies
+        thesis_url: https://www.iris.unict.it/bitstream/20.500.11769/582152/1/Tesi%20FARGETTA%20GEORGIA.pdf
+        supervisors: Mario F. Pavone and Laura R. M. Scrimali
+      - name: Henri Lefebvre
+        affiliation: University of Bologna
+        thesis: Adjustable robust optimization with nonlinear recourses
+        thesis_url: https://amsdottorato.unibo.it/10676/1/LEFEBVRE_HENRI_2023.pdf
+        supervisors: Michele Monaci and Enrico Malaguti
+      - name: Alberto Locatelli
+        affiliation: University of Modena and Reggio Emilia
+        thesis: Optimization methods for knapsack and tool switching problems
+        thesis_url: https://iris.unimore.it/retrieve/f4022445-501c-4d5f-8942-ffbcb603efbb/Thesis_Locatelli_Alberto_.pdf
+        supervisors: Manuel Iori and Valentina Cacchiani
+    report: /assets/files/AYDA-2023-report.pdf
+  - year: 2022
+    edition: 1
+    winner: Serena Fugaro
+    affiliation: University of Naples Federico II
+    thesis: 'Optimizing and Reoptimizing: Tackling Static and Dynamic Combinatorial Problems'
+    thesis_url: https://www.fedoa.unina.it/13815/1/Serena_Fugaro_33.pdf
+    supervisors: Paola Festa
+    photo: /assets/images/ayda/2022-winner.webp
+    photo_alt: Serena Fugaro shows the AYDA 2022 certificate after the presentation of the thesis at ODS 2022
+    group_photo: /assets/images/ayda/2022-group.webp
+    group_alt: 'From left to right: Michele Barbato (web curator of AIROYoung), Giusy Macrina (social media manager of AIROYoung), Daniel Faccini (AYDA finalist), Matteo Lapucci (AYDA finalist), Anna Livia Croella (AYDA finalist), Serena Fugaro (AYDA finalist) and Alice Raffaele (coordinator of AIROYoung)'
+    text:
+      - >-
+        96.5 points; the prize was awarded at ODS 2022. Before the final, 15 expert reviewers evaluated 8 theses; the
+        average score was 89.78 out of 100.
+    finalists:
+      - name: Anna Livia Croella
+        affiliation: Sapienza University of Rome
+        thesis: 'Real-time Train Scheduling: Reactive and Proactive Algorithms for Safe and Reliable Railway Networks'
+        thesis_url: https://iris.uniroma1.it/retrieve/e383532f-0743-15e8-e053-a505fe0a3de9/Tesi_dottorato_Croella.pdf
+        supervisors: Carlo Mannino and Paolo Ventura
+      - name: Daniel Faccini
+        affiliation: University of Bergamo
+        thesis: Models and Approximations for Optimization Problems under Uncertainty with Applications to Support Vector Machine and Revenue Management
+        thesis_url: https://aisberg.unibg.it/retrieve/e40f7b8b-9ce6-afca-e053-6605fe0aeaf2/PhD_Thesis_Faccini_Daniel.pdf
+        supervisors: Francesca Maggioni
+      - name: Matteo Lapucci
+        affiliation: University of Florence
+        thesis: Theory and Algorithms for Sparsity Constrained Optimization Problems
+        thesis_url: https://flore.unifi.it/retrieve/e398c381-9a8d-179a-e053-3705fe0a4cff/thesis.pdf
+        supervisors: Marco Sciandrone
+    report: /assets/files/AYDA-2022-report.pdf

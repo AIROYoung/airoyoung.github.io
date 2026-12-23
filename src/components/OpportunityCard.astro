@@ -1,0 +1,31 @@
+---
+// One open position in a list. data-last lets the browser hide it, or move it to the archive,
+// the day after its last day (see src/scripts/expiry.ts).
+import { url, today, formatDate } from '../lib/data';
+import { countdown } from '../lib/dates';
+import type { Opportunity } from '../lib/opportunities';
+interface Props {
+  o: Opportunity;
+  hidden?: boolean; // home page: the ones after the first five or six
+}
+const { o, hidden } = Astro.props;
+const soon = countdown(today, o.last);
+// Without a deadline nobody knows when the call closed: the archive says when it was posted.
+const closed = o.deadline ? `Closed ${formatDate(o.deadline, true)}` : `Posted ${formatDate(o.posted, true)}`;
+const when = !o.open
+  ? closed
+  : o.deadline
+    ? `Deadline ${formatDate(o.deadline)}${o.deadline_note ? `, ${o.deadline_note}` : ''}`
+    : 'Open until filled';
+---
+<li class="opp" hidden={hidden} data-last={o.last} data-group={o.group} data-text={`${o.title} ${o.institution} ${o.place || ''} ${o.type}`.toLowerCase()}>
+  <a class="opp-link" href={url(`opportunities/${o.slug}/`)}>
+    <span class="opp-top">
+      <span class:list={['pill', { warm: o.group === 'industry' }]}>{o.type}</span>
+      {o.deadline && <span class="pill gold" data-countdown hidden={!soon}>{soon}</span>}
+    </span>
+    <span class="opp-title">{o.title}</span>
+    <span class="opp-where">{[o.institution, o.place].filter(Boolean).join(' · ')}</span>
+    <span class="opp-when" data-when={closed}>{when}</span>
+  </a>
+</li>

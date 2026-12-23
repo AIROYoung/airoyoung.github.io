@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Face from '../components/Face.astro';
+import { award, url, today, isExternal, inlineMd, formatDate, ordinal } from '../lib/data';
+
+const { call } = award;
+const callOpen = Boolean(call?.deadline && call.deadline >= today);
+const first = award.editions[award.editions.length - 1];
+---
+<Base title="Dissertation Award" description="The AIROYoung Dissertation Award (AYDA): every year, the best doctoral thesis in Operations Research defended at an Italian university. Winners, finalists, theses and reports.">
+  <header class="page-head">
+    <p class="eyebrow">AIROYoung Dissertation Award · AYDA</p>
+    <h1>The best doctoral thesis of the year in Operations Research</h1>
+    {award.intro.map((p) => <p set:html={inlineMd(p)} />)}
+  </header>
+
+  <section class="section" style="margin-top:0" aria-labelledby="how-h">
+    <h2 id="how-h" class="sr-only">How it works</h2>
+    <ol class="steps">
+      {award.steps.map((s, i) => (
+        <li><span class="step-n">{i + 1}</span><h3>{s.title}</h3><p set:html={inlineMd(s.text)} /></li>
+      ))}
+    </ol>
+  </section>
+
+  {call && (
+    <section class="section" id="call" aria-labelledby="call-h">
+      <div class="call-band" data-last={call.deadline} class:list={{ 'is-closed': !callOpen }}>
+        <div>
+          <span class="kicker">Call {call.year}</span>
+          <h2 id="call-h">{call.title}</h2>
+          {call.text.map((p) => <p set:html={inlineMd(p)} />)}
+        </div>
+        <div class="call-side">
+          {call.deadline && <p class="call-deadline"><small><span class="when-open">Deadline</span><span class="when-closed">Closed on</span></small><strong>{formatDate(call.deadline)}</strong></p>}
+          {call.document && <a class="btn btn-primary" href={url(call.document)}><Icon name="file" /> Read the call</a>}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" id="hall-of-fame" aria-labelledby="hof-h">
+    <div class="section-head"><h2 id="hof-h">Hall of fame</h2><span class="more">since {first.year}</span></div>
+    <div class="hof">
+      {award.editions.map((e) => (
+        <article class="hof-item photo-set" id={`ayda-${e.year}`}>
+          {e.photo
+            ? <a class="hof-photo" href={url(e.photo)} data-zoom><img src={url(e.photo)} alt={e.photo_alt || ''} loading="lazy" decoding="async" /></a>
+            : <div class="hof-photo"><Face name={e.winner} class="winner-face" /></div>}
+          <div class="hof-text">
+            <p class="kicker">AYDA {e.year} · {ordinal(e.edition)} edition</p>
+            <h3>{e.winner}</h3>
+            {e.affiliation && <p class="hof-aff">{e.affiliation}</p>}
+            <p class="hof-thesis">{e.thesis_url ? <a href={e.thesis_url} rel="noopener">{e.thesis}</a> : e.thesis}</p>
+            {e.supervisors && <p class="hof-sup">Supervised by {e.supervisors}</p>}
+            {e.text?.map((t) => <p set:html={inlineMd(t)} />)}
+            {e.finalists && e.finalists.length > 0 && (
+              <details class="hof-more">
+                <summary>{e.finalists_label || 'The other finalists'}</summary>
+                <ul>
+                  {e.finalists.map((f) => (
+                    <li>
+                      <strong>{f.name}</strong>{f.affiliation && <> · {f.affiliation}</>}
+                      <span>{f.thesis_url ? <a href={f.thesis_url} rel="noopener">{f.thesis}</a> : f.thesis}</span>
+                      {f.supervisors && <small>Supervised by {f.supervisors}</small>}
+                    </li>
+                  ))}
+                </ul>
+                {e.group_photo && (
+                  <figure class="hof-group">
+                    <a href={url(e.group_photo)} data-zoom><img src={url(e.group_photo)} alt={e.group_alt || ''} loading="lazy" decoding="async" /></a>
+                    {e.group_alt && <figcaption>{e.group_alt}</figcaption>}
+                  </figure>
+                )}
+              </details>
+            )}
+            {e.report && <p class="hof-links"><a class="chip-btn" href={url(e.report)}>Report of the special session (PDF)</a></p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {award.calls && award.calls.length > 0 && (
+    <section class="section" aria-labelledby="past-h">
+      <div class="section-head"><h2 id="past-h">Past calls</h2></div>
+      <ul class="doc-list">{award.calls.map((c) => <li><a class="doc-link" href={url(c.href)} rel={isExternal(c.href) ? 'noopener' : undefined}><Icon name="file" />{c.label}</a></li>)}</ul>
+    </section>
+  )}
+
+  {award.contact && (
+    <section class="section" aria-labelledby="ct-h">
+      <div class="section-head"><h2 id="ct-h">Contact</h2></div>
+      <p>For any question about the award, write to <a href={`mailto:${award.contact}`}>{award.contact}</a>.</p>
+    </section>
+  )}
+
+  <script>
+    import '../scripts/lightbox';
+  </script>
+</Base>

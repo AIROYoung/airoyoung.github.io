@@ -1,0 +1,12 @@
+---
+// The dark square with month and days. An event across two months shows only its first day.
+import { formatDate } from '../lib/dates';
+interface Props {
+  start: string;
+  end?: string;
+}
+const { start, end = start } = Astro.props;
+const month = formatDate(start, true).split(' ').slice(1).join(' ');
+const days = end !== start && end.slice(0, 7) === start.slice(0, 7) ? `${+start.slice(8)}–${+end.slice(8)}` : String(+start.slice(8));
+---
+<span class="date-chip" aria-hidden="true"><small>{month}</small><strong>{days}</strong></span>

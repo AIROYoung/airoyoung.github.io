@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { site, url, board, pastWorkshops, after } from '../../lib/data';
+import { frontmatter as story } from '../../content/stories/our-story.md';
+const first = pastWorkshops[0];
+---
+<Base title="About us" description="AIROYoung is the Young Researchers Chapter of AIRO, the Italian Operational Research Society: who we are, how to join, our story, activity reports and partners.">
+  <header class="page-head">
+    <p class="eyebrow">About us</p>
+    <h1>The Young Researchers Chapter of AIRO</h1>
+    <p>
+      The AIRO Young Researchers Chapter is part of the <a href={site.airo_url} rel="noopener">Italian Operational Research Society (AIRO)</a>.
+      It aims to foster collaboration between students and early-career researchers interested in Operations Research,
+      to give them new opportunities to advance their careers and expand their networks, and to match supply and demand
+      in the OR job market, in academia and industry.
+    </p>
+  </header>
+
+  <section class="section" style="margin-top:0" aria-labelledby="do-h">
+    <div class="section-head"><h2 id="do-h">What we do</h2></div>
+    <div class="aims">
+      <a class="aim" href={url('workshops/')}><span class="ic"><Icon name="handshake" /></span><h3>Workshops</h3><p>A yearly workshop, free of charge, to present your work, learn and meet other young researchers.</p></a>
+      <a class="aim" href={url('award/')}><span class="ic"><Icon name="trophy" /></span><h3>Dissertation Award</h3><p>A prize for the best doctoral thesis in Operations Research defended at an Italian university.</p></a>
+      <a class="aim" href={url('opportunities/')}><span class="ic"><Icon name="briefcase" /></span><h3>Opportunities</h3><p>A curated list of open positions, from PhDs to industry jobs, for early-career OR scientists.</p></a>
+      <a class="aim" href={url('interviews/')}><span class="ic"><Icon name="mic" /></span><h3>Interviews</h3><p>Stories of companies and young researchers who met each other through our network.</p></a>
+    </div>
+  </section>
+
+  <section class="section two-col" aria-label="Membership and history">
+    <div id="join">
+      <h2>Become a member</h2>
+      <p>To become an AIROYoung member, you have to be a <a href={site.airo_member_url} rel="noopener">member of AIRO</a> and fulfil any of the following conditions:</p>
+      <ul class="check-list">{site.membership.map((m) => <li><Icon name="check" />{m}</li>)}</ul>
+      <p>The mailing list is the main channel for talking with other members, organising initiatives and sharing interesting information about Operations Research and young researchers.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={site.airo_member_url} rel="noopener">Become an AIRO member <Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href={site.mailing_list} rel="noopener">Join the mailing list</a>
+      </div>
+    </div>
+    <div>
+      <h2>Our story</h2>
+      <p>
+        In 2016, during the social dinner of the AIRO annual conference, a group of PhD students and postdocs noticed that
+        the Italian OR society had no chapter for young researchers. Four of them,{' '}
+        {board.founders.map((f, i) => <>{i > 0 && (i === board.founders.length - 1 ? ' and ' : ', ')}{f.name}</>)},
+        decided to act on it, and in February 2017 they organised the first workshop, in <a href={url(`workshops/${first.id}/`)}>{first.city}</a>.
+      </p>
+      <p>
+        So far the chapter has organised <span {...after(pastWorkshops.length + 1)}>{pastWorkshops.length}</span> workshops, and its founders have also founded{' '}
+        <a href="https://euroyoung.eu/" rel="noopener">EUROYoung</a>, the twin community at European level.
+      </p>
+      <p><a class="more" href={url('about/our-story/')}>{story.title}&nbsp;→</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="reports" aria-labelledby="rep-h">
+    <div class="section-head"><h2 id="rep-h">Activity reports</h2></div>
+    <ul class="report-list">
+      {site.reports.map((r) => <li><a href={r.url} rel="noopener"><Icon name="file" /><span><strong>{r.label}</strong><small>{r.text}</small></span></a></li>)}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="part-h">
+    <div class="section-head"><h2 id="part-h">Partner organisations</h2></div>
+    <div class="logos">
+      {site.partners.map((p) => <a class:list={['logo', { dark: p.dark }]} href={p.url} rel="noopener"><img src={url(p.src)} alt={p.alt} loading="lazy" /></a>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ct-h">
+    <div class="section-head"><h2 id="ct-h">Contact</h2></div>
+    <p>
+      {site.email && <>Write to <a href={`mailto:${site.email}`}>{site.email}</a>, </>}
+      {site.email ? 'join' : 'Join'} the <a href={site.mailing_list} rel="noopener">mailing list</a>, or follow us on{' '}
+      <a href={site.links.linkedin} rel="noopener">LinkedIn</a> and <a href={site.links.x} rel="noopener">X</a>.
+    </p>
+  </section>
+</Base>

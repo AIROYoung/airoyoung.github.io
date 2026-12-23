@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkshopCover from '../../components/WorkshopCover.astro';
+import Plenaries from '../../components/Plenaries.astro';
+import Icon from '../../components/Icon.astro';
+import { site, url, workshops, pastWorkshops, nextWorkshop, after, comingLabel, workshopWhen, workshopYear, ordinal } from '../../lib/data';
+
+const list = [...workshops].reverse();
+const hostsOf = (l: typeof workshops) => new Set(l.map((w) => (w.host || w.city).split(',')[0])).size;
+const hosts = hostsOf(pastWorkshops);
+const hostsAfter = hostsOf([...pastWorkshops, ...(nextWorkshop ? [nextWorkshop] : [])]);
+---
+<Base title="Workshops" description="All the AIROYoung workshops since 2017, with their themes, plenary speakers, documents and committees.">
+  <header class="page-head">
+    <p class="eyebrow">Workshops</p>
+    <h1>Every edition since 2017</h1>
+    <p>
+      The AIROYoung Workshop is a yearly occasion for PhD students and young researchers to meet, exchange knowledge
+      and present their research in Operations Research and Decision &amp; Data Science: <span {...after(pastWorkshops.length + 1)}>{pastWorkshops.length}</span> editions so far,
+      at <span {...after(hostsAfter)}>{hosts}</span> Italian universities.
+    </p>
+  </header>
+
+  <section class="section" style="margin-top:0" aria-labelledby="why-h">
+    <h2 id="why-h" class="sr-only">The format</h2>
+    <div class="aims">
+      <div class="aim"><span class="ic"><Icon name="check" /></span><h3>Free for everyone</h3><p>No participation fee, so that anyone can take part, whatever the funds of their university.</p></div>
+      <div class="aim"><span class="ic"><Icon name="handshake" /></span><h3>Accommodation grants</h3><p>Every year some participants can receive free accommodation, thanks to AIRO and to the sponsors.</p></div>
+      <div class="aim"><span class="ic"><Icon name="mic" /></span><h3>Your research on stage</h3><p>Sessions for young researchers to present their work, with plenary talks by established professors.</p></div>
+      <div class="aim"><span class="ic"><Icon name="pin" /></span><h3>All over Italy</h3><p>Each edition is hosted by an Italian university and organised by a local team of young researchers.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ed-h">
+    <div class="section-head"><h2 id="ed-h">Editions</h2></div>
+    <ol class="editions" reversed>
+      {list.map((w) => (
+        <li class:list={['edition', { 'is-next': w.upcoming }]} id={w.id} data-last={w.upcoming ? w.end : undefined}>
+          <span class="edition-dot">{w.number}</span>
+          <div class="edition-card">
+            <a href={url(`workshops/${w.id}/`)} tabindex="-1" aria-hidden="true"><WorkshopCover w={w} /></a>
+            <div class="edition-main">
+              <p class="kicker" style="margin:0">{w.upcoming && <span class="when-open">{comingLabel(w)} · </span>}{w.title}</p>
+              <h3><a href={url(`workshops/${w.id}/`)}>{w.city} {workshopYear(w)}</a></h3>
+              <p class="edition-theme">{w.theme}</p>
+              <p class="edition-meta"><strong>{workshopWhen(w)}</strong>{w.host && <> · {w.host}</>}</p>
+              {w.joint && <p class="edition-joint"><Icon name="cap" />With the {w.joint.title}</p>}
+              {w.plenaries && w.plenaries.length > 0 && <Plenaries people={w.plenaries} id={w.id} compact />}
+              <p style="margin:1rem 0 0"><a class="more" href={url(`workshops/${w.id}/`)}>{w.upcoming && <span class="when-open">About {w.id === nextWorkshop?.id ? 'the next edition' : `the ${ordinal(w.number)} workshop`}</span>}<span class={w.upcoming ? 'when-closed' : undefined}>About the {ordinal(w.number)} workshop</span>&nbsp;→</a></p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" id="host" aria-labelledby="host-h">
+    <div class="section-head"><h2 id="host-h">Host the next workshop</h2></div>
+    <ol class="steps" style="margin-bottom:1.6rem">
+      <li><span class="step-n">1</span><h3>The call</h3><p>It comes out on the <a href={site.mailing_list} rel="noopener">mailing list</a>, usually between spring and summer, for the workshop of the following winter.</p></li>
+      <li><span class="step-n">2</span><h3>Your proposal</h3><p>Organising committee, venue and how to reach it, theme, plenary speakers, possible local sponsors, and a financial plan for about 70 participants. Estimates are fine.</p></li>
+      <li><span class="step-n">3</span><h3>The choice</h3><p>The board scores every proposal, up to 100 points, with public criteria. The host is announced during ODS, the annual conference of AIRO.</p></li>
+    </ol>
+    <div class="two-col">
+      <div>
+        <p>
+          AIROYoung is always looking for new candidate locations for its workshop: teams of young researchers
+          at Italian universities can propose the next edition.
+        </p>
+        <p>The workshop usually takes place in February or March and lasts about three days, with a couple of plenary talks, sessions for young researchers, and social activities. Participation is free, so part of the challenge is to involve local sponsors.</p>
+        <p>Why do it? You and your research group gain visibility in the OR community, you work in a team with your colleagues, and you see how AIROYoung works behind the scenes.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.05rem">Documents of the last calls</h3>
+        <ul class="doc-list">
+          {site.hosting_calls.map((d) => <li><a class="doc-link" href={url(d.href)}><Icon name="file" />{d.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

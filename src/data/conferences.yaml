@@ -1,0 +1,107 @@
+# Conferences of interest to the Operations Research community.
+# Upcoming ones appear first; the day after their end they move to "Past conferences" by themselves.
+- title: ODS 2027 – Optimization and Decision Science
+  start: '2027-08-31'
+  end: '2027-09-03'
+  city: Lecce
+  country: Italy
+  venue: Convitto Palmieri
+  url: https://www.airoconference.it/ods2027/
+  airo: true
+  text: >-
+    *Bridging Optimization and Machine Learning for Data-Driven Decision Making*. Session proposals by 15 March 2027,
+    abstracts and short papers by 31 March 2027, early registration by 31 May 2027.
+- title: ODS 2026 – Optimization and Decision Science
+  start: '2026-09-07'
+  end: '2026-09-10'
+  city: Galzignano Terme
+  country: Italy
+  url: https://www.airoconference.it/ods2026/
+  airo: true
+  text: '*Shaping Tomorrow: Optimization and Decision Science for Sustainability*.'
+- title: ODS 2025 – Optimization and Decision Science
+  start: '2025-09-01'
+  end: '2025-09-04'
+  city: Milan
+  country: Italy
+  url: https://www.airoconference.it/ods2025/
+  airo: true
+- title: ODS 2024 – Optimization and Decision Science
+  start: '2024-09-08'
+  end: '2024-09-12'
+  city: Badesi
+  country: Italy
+  url: https://www.airoconference.it/ods2024/
+  airo: true
+  text: >-
+    Organised by AIRO, open to operations research, optimization, problem solving and decision making, and their
+    applications, with a special focus on the theme “Operations Research: closing the gap between research and practice”.
+    It also hosted the workshop [Artificial Intelligence for RAILwayS](https://rails-project.eu/ai4rails-2024/).
+- title: SEA 2024 – Symposium on Experimental Algorithms
+  start: '2024-07-23'
+  end: '2024-07-26'
+  city: Vienna
+  country: Austria
+  venue: University of Vienna
+  url: https://sea2024.univie.ac.at/
+  text: >-
+    On the role of experimentation and of algorithm engineering techniques in the design and evaluation
+    of algorithms and data structures. Proceedings published open access in the
+    [LIPIcs](https://www.dagstuhl.de/en/publishing/series/details/lipics) series.
+  more: >-
+    In the Sky Lounge of the University of Vienna. Papers, due by 10 February 2024, could come from Computer Science,
+    Operations Research and Mathematical Programming, or any other community concerned with the theme: contributions
+    supported by experimental evaluation, methodological issues in the design and interpretation of experiments, the use of
+    (meta-)heuristics, or application-driven case studies. With an award for the best paper.
+- title: VINEPA 2024 – Variational Inequalities, Nash Equilibrium Problems and Applications
+  start: '2024-07-11'
+  end: '2024-07-12'
+  city: Catania
+  country: Italy
+  venue: University of Catania
+  url: https://web.dmi.unict.it/en/node/8363
+  text: The state of the art and current research on variational inequalities, Nash equilibrium problems and applications.
+- title: MIP 2024 – Mixed Integer Programming Workshop
+  start: '2024-06-03'
+  end: '2024-06-06'
+  city: Lexington, Kentucky
+  country: USA
+  venue: University of Kentucky
+  url: https://www.mixedinteger.org/2024/index.html
+  text: >-
+    Single-track workshop on the latest trends in integer programming and discrete optimization, with a
+    [computational competition on MIP presolve](https://github.com/dominiqs81/MIPcc24) and a summer school on 2 June.
+  more: >-
+    Speakers: Güzin Bayraksan (Ohio State University), Mathieu Besançon (Zuse Institute Berlin / Inria Grenoble), Merve
+    Bodur (University of Edinburgh), Martina Cerulli (University of Salerno), Rui Chen (Cornell Tech), Maryam Daryalal
+    (HEC Montréal), Danial Davarnia (Iowa State University), Yatharth Dubey (University of Illinois Urbana-Champaign),
+    Gerald Gamrath (COPT Cardinal Operations), Bernard Knueven (National Renewable Energy Lab), Carla Michini (University
+    of Wisconsin-Madison), Dolores Romero Morales (Copenhagen Business School), Bento Natura (UC Berkeley & Georgia
+    Tech), Sebastian Perez-Salazar (Rice University), Jeff Poskin (Boeing Research & Technology), Ted Ralphs (Lehigh
+    University), Soroosh Shafieezadeh-Abadeh (Cornell University), Mathieu Tanneau (Georgia Tech) and Juan Pablo Vielma
+    (Google). Summer school by Robert Hildebrand (Virginia Tech), Jean-Philippe Richard (University of Minnesota) and
+    Santanu S. Dey (Georgia Tech).
+- title: Julia and Optimization Days 2023
+  start: '2023-10-04'
+  end: '2023-10-06'
+  city: Paris
+  country: France
+  venue: CNAM
+  url: https://julia-users-paris.github.io/workshop/en/index.html
+  text: Second edition, after the JuliaDay organised in Nantes in 2019, on the use of Julia in optimization and scientific computing.
+  more: >-
+    Free of charge, for at most 85 participants, with talks proposed until 8 September. Introductory tutorials on 4
+    October, talks on 5 and 6 October, poster session on 5 October. Programme committee: Mathieu Besançon (Zuse Institute
+    Berlin), Vincent Duval (Inria Paris), Xavier Gandibleux (Nantes Université), Vincent Leclère (École des Ponts
+    ParisTech), Antoine Levitt (Laboratoire de mathématique d’Orsay), Pierre Navaro (Institut de recherche mathématique de
+    Rennes), François Pacaud (Mines Paris-PSL) and Agnès Plateau (CEDRIC, CNAM).
+- title: ODS 2023 – Optimization and Decision Science
+  start: '2023-09-04'
+  end: '2023-09-07'
+  city: Ischia
+  country: Italy
+  url: https://www.airoconference.it/ods2023/
+  airo: true
+  text: >-
+    Organised by AIRO, open to operations research, optimization, problem solving and decision making, and their
+    applications. It also hosted the workshop Artificial Intelligence for RAILwayS.

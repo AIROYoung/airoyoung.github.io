@@ -1,0 +1,204 @@
+---
+// One page per workshop, all with the same structure. Data come from src/data/workshops.yaml.
+import Base from '../../layouts/Base.astro';
+import HeroItaly from '../../components/HeroItaly.astro';
+import Plenaries from '../../components/Plenaries.astro';
+import Gallery from '../../components/Gallery.astro';
+import Icon from '../../components/Icon.astro';
+import { url, today, workshops, workshopWhen, workshopYear, ordinal, comingLabel, inlineMd, isExternal, formatRange, type Workshop } from '../../lib/data';
+import { countdown } from '../../lib/dates';
+
+export function getStaticPaths() {
+  return workshops.map((w) => ({ params: { id: w.id } }));
+}
+
+const w = workshops.find((x) => x.id === Astro.params.id) as Workshop;
+const idx = workshops.indexOf(w);
+const prev = workshops[idx - 1];
+const next = workshops[idx + 1];
+const year = workshopYear(w);
+const name = `${w.title}, ${w.city} ${year}`;
+
+// The group photo opens the page; any other photo goes in the gallery below.
+const [groupPhoto, ...morePhotos] = w.photos || [];
+const toc = [
+  w.facts?.length && { id: 'glance', label: 'At a glance' },
+  w.key_dates?.length && { id: 'dates', label: 'Key dates' },
+  w.plenaries?.length && { id: 'plenaries', label: w.plenaries_label || 'Plenary speakers' },
+  w.joint && { id: 'school', label: w.joint.short || 'PhD School' },
+  w.practical?.length && { id: 'practical', label: 'Practical information' },
+  w.committees?.length && { id: 'committees', label: 'Committees' },
+  morePhotos.length > 0 && { id: 'photos', label: 'Photos' },
+  w.sponsors?.length && { id: 'sponsors', label: 'Sponsors' },
+].filter(Boolean) as { id: string; label: string }[];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationEvent',
+  name,
+  startDate: w.start,
+  endDate: w.end,
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: w.venue || w.host || w.city, address: `${w.city}, Italy` },
+  organizer: { '@type': 'Organization', name: 'AIROYoung', url: Astro.site?.toString() },
+  description: w.summary,
+  isAccessibleForFree: true,
+  performer: w.plenaries?.map((p) => ({ '@type': 'Person', name: p.name, affiliation: p.affiliation })),
+};
+---
+<Base title={name} description={w.summary} jsonld={jsonld}>
+  <section class="hero-net ws-hero-net" slot="hero" aria-labelledby="ws-title">
+    <HeroItaly focus={w.id} />
+    <div class="wrap">
+      <div class="hero-net-text">
+        <p class="crumbs"><a href={url('workshops/')}>Workshops</a> / {w.city} {year}</p>
+        <p class="hero-eyebrow"><span data-last={w.upcoming ? w.end : undefined}>{w.upcoming && <span class="when-open">{comingLabel(w)} · </span>}{w.title}</span></p>
+        <h1 id="ws-title">{w.city} <em>{year}</em></h1>
+        <p class="ws-sub">{w.theme}</p>
+        <ul class="ws-facts">
+          <li><Icon name="calendar" />{workshopWhen(w)}</li>
+          <li><Icon name="pin" />{w.venue || w.host || w.city}</li>
+          {w.plenaries?.length ? <li><Icon name="mic" />{w.plenaries.length} {/invited/i.test(w.plenaries_label || '') ? 'invited' : 'plenary'} {w.plenaries.length === 1 ? 'speaker' : 'speakers'}</li> : null}
+        </ul>
+        <div class="btn-row" style="margin-top:1.6rem">
+          {w.upcoming && w.actions?.map((a, i) => (
+            <a class={`btn ${i ? 'btn-ghost' : 'btn-primary'}`} href={a.href} rel="noopener" data-last={a.until}>{a.label}{!i && <Icon name="arrow" />}</a>
+          ))}
+          {w.website && <a class={`btn ${w.upcoming && w.actions ? 'btn-ghost' : 'btn-primary'}`} href={w.website} rel="noopener">{w.website_label || 'Workshop website'} <Icon name="external" /></a>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ws-layout">
+    <div class="ws-main">
+      <section>
+        <p class="ws-summary">{w.summary}</p>
+        {groupPhoto && (
+          <figure class="wide-figure group-photo">
+            <a href={url(groupPhoto.src)} data-zoom><img src={url(groupPhoto.src)} alt={groupPhoto.alt || ''} /></a>
+            {groupPhoto.alt && <figcaption>{groupPhoto.alt}</figcaption>}
+          </figure>
+        )}
+      </section>
+
+      {w.key_dates && w.key_dates.length > 0 && (
+        <section id="dates">
+          <h2>Key dates</h2>
+          <ol class="timeline">
+            {w.key_dates.map((d) => (
+              <li class:list={['tl-item', { main: d.main, 'is-closed': !d.main && d.iso && d.iso < today }]} data-last={d.main ? undefined : d.iso}>
+                <span class="tl-dot" />
+                <span class="tl-when">{d.when}</span>
+                <span class="tl-title">{d.title}</span>
+                {d.iso && d.closes && <span class="pill gold tl-count" data-countdown hidden={!countdown(today, d.iso)}>{countdown(today, d.iso)}</span>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {w.facts && w.facts.length > 0 && (
+        <section id="glance">
+          <h2>At a glance</h2>
+          <ul class="fact-list">
+            {w.facts.map((f) => <li><Icon name="check" /><span set:html={inlineMd(f)} /></li>)}
+          </ul>
+        </section>
+      )}
+
+      {w.plenaries && w.plenaries.length > 0 && (
+        <section id="plenaries">
+          <h2>{w.plenaries_label || 'Plenary speakers'}</h2>
+          <Plenaries people={w.plenaries} id={w.id} />
+        </section>
+      )}
+
+      {w.joint && (
+        <section id="school">
+          <h2>{w.joint.title}</h2>
+          {w.joint.start && <p class="edition-meta"><strong>{formatRange(w.joint.start, w.joint.end)}</strong></p>}
+          {w.joint.topic && <p set:html={inlineMd(w.joint.topic)} />}
+          {w.joint.lecturers && w.joint.lecturers.length > 0 && (
+            <>
+              <h3 class="sub">Lecturers</h3>
+              <Plenaries people={w.joint.lecturers} id={`${w.id}-school`} />
+            </>
+          )}
+          {w.joint.tutorials && w.joint.tutorials.length > 0 && (
+            <>
+              <h3 class="sub">Tutorials</h3>
+              <Plenaries people={w.joint.tutorials} id={`${w.id}-tutorials`} />
+            </>
+          )}
+        </section>
+      )}
+
+      {w.practical && w.practical.length > 0 && (
+        <section id="practical">
+          <h2>Practical information</h2>
+          <div class="aims aims-2">
+            {w.practical.map((f) => <div class="aim"><span class="ic"><Icon name={f.icon} /></span><h3>{f.title}</h3><p set:html={inlineMd(f.text)} /></div>)}
+          </div>
+        </section>
+      )}
+
+      {w.committees && w.committees.length > 0 && (
+        <section id="committees">
+          <h2>Committees</h2>
+          <div class="committees">
+            {w.committees.map((g) => (
+              <div>
+                <h3>{g.name}</h3>
+                <ul>
+                  {g.members.map((m) => <li>{m.name}{m.role && <>{' '}<em>{m.role}</em></>}{m.affiliation && <>{' '}<span>{m.affiliation}</span></>}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {morePhotos.length > 0 && (
+        <section id="photos">
+          <h2>Photos</h2>
+          <Gallery photos={morePhotos} show={9} captions />
+        </section>
+      )}
+
+      {w.sponsors && w.sponsors.length > 0 && (
+        <section id="sponsors">
+          <h2>Sponsors and supporters</h2>
+          <ul class="tag-list">{w.sponsors.map((s) => <li>{s}</li>)}</ul>
+        </section>
+      )}
+
+      <nav class="grid-2 prev-next" aria-label="Other editions">
+        {prev ? <a class="card" href={url(`workshops/${prev.id}/`)}><span class="kicker">← {ordinal(prev.number)} workshop</span><h3>{prev.city} {workshopYear(prev)}</h3></a> : <span />}
+        {next && <a class="card" href={url(`workshops/${next.id}/`)} style="text-align:right"><span class="kicker">{ordinal(next.number)} workshop&nbsp;→</span><h3>{next.city} {workshopYear(next)}</h3></a>}
+      </nav>
+    </div>
+
+    <aside class="ws-aside">
+      <div class="ws-logo" style={`background:${w.logo_bg || '#ffffff'}`}><img src={url(w.logo)} alt={`Logo of the ${w.title}`} /></div>
+      {((w.documents && w.documents.length > 0) || w.proceedings) && (
+        <div class="card">
+          <h2>Documents</h2>
+          <ul>
+            {w.proceedings?.url && <li><a class="doc-link" href={w.proceedings.url} rel="noopener"><Icon name="book" /><span>Proceedings: {w.proceedings.title}{w.proceedings.series && ` (${w.proceedings.series}, ${w.proceedings.year})`}</span></a></li>}
+            {w.documents?.map((d) => <li><a class="doc-link" href={url(d.href)} rel={isExternal(d.href) ? 'noopener' : undefined}><Icon name="file" /><span>{d.label}</span></a></li>)}
+          </ul>
+        </div>
+      )}
+      {toc.length > 1 && (
+        <div class="card toc">
+          <h2>On this page</h2>
+          <ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul>
+        </div>
+      )}
+    </aside>
+  </div>
+  <script>
+    import '../../scripts/lightbox';
+  </script>
+</Base>

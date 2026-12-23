@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroItaly from '../components/HeroItaly.astro';
+import WorkshopCard from '../components/WorkshopCard.astro';
+import OpportunityCard from '../components/OpportunityCard.astro';
+import NewsList from '../components/NewsList.astro';
+import DateChip from '../components/DateChip.astro';
+import Face from '../components/Face.astro';
+import Icon from '../components/Icon.astro';
+import { site, url, today, workshops, pastWorkshops, nextWorkshop, after, award, news, workshopWhen } from '../lib/data';
+import { countdown } from '../lib/dates';
+import { opportunities, openOpportunities } from '../lib/opportunities';
+
+const hostsOf = (l: typeof workshops) => new Set(l.map((w) => (w.host || w.city).split(',')[0])).size;
+const plenariesOf = (l: typeof workshops) => l.reduce((n, w) => n + (w.plenaries?.length || 0), 0);
+const afterNext = [...pastWorkshops, ...(nextWorkshop ? [nextWorkshop] : [])];
+const stats = [
+  { value: pastWorkshops.length, next: afterNext.length, label: `workshops since ${pastWorkshops[0].start.slice(0, 4)}` },
+  { value: hostsOf(pastWorkshops), next: hostsOf(afterNext), label: 'host universities in Italy' },
+  { value: plenariesOf(pastWorkshops), next: plenariesOf(afterNext), label: 'invited speakers' },
+  { value: opportunities.length, label: `positions shared since ${opportunities.map((o) => o.posted).sort()[0].slice(0, 4)}` },
+];
+const latest = [...workshops].reverse().slice(0, 6);
+const winners = award.editions.slice(0, 4);
+
+const nextDates = nextWorkshop?.key_dates?.filter((d) => d.iso && d.closes) || [];
+
+const siteUrl = Astro.site?.toString();
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'AIROYoung',
+  alternateName: 'AIRO Young Researchers Chapter',
+  url: siteUrl,
+  logo: siteUrl ? new URL('/assets/images/brand/airoyoung-logo.svg', siteUrl).toString() : undefined,
+  description: site.description,
+  email: site.email || undefined,
+  parentOrganization: { '@type': 'Organization', name: 'AIRO, Italian Operational Research Society', url: site.airo_url },
+  sameAs: Object.values(site.links),
+};
+---
+<Base jsonld={jsonld}>
+  <section class="hero-net" slot="hero" aria-labelledby="hero-title">
+    <HeroItaly />
+    <div class="wrap">
+      <div class="hero-net-text">
+        <ul class="hero-social" aria-label="AIROYoung online">
+          <li><a href={site.mailing_list} rel="noopener"><Icon name="users" /><span>Mailing list</span></a></li>
+          <li><a href={site.links.linkedin} rel="noopener"><Icon name="linkedin" /><span>LinkedIn</span></a></li>
+          <li><a href={site.links.x} rel="noopener"><Icon name="x" /><span>X</span></a></li>
+        </ul>
+        <p class="hero-eyebrow">Young Researchers Chapter of AIRO</p>
+        <h1 id="hero-title">The young side of <em>Operations Research in Italy</em></h1>
+        <p class="hero-net-lead">
+          AIROYoung connects students and early-career researchers in Operations Research: a workshop every
+          year at an Italian university, free of charge, an award for the best doctoral thesis, open positions
+          in academia and industry, and a community to grow with.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={url('about/#join')}>Join AIROYoung <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href={url('workshops/')}>Our workshops</a>
+        </div>
+        <p class="net-now" aria-hidden="true"></p>
+      </div>
+    </div>
+    <p class="net-caption" aria-hidden="true">
+      <span class="k"><span class="ring"></span>workshop cities: point or tap</span>
+      <span class="k"><span class="dot"></span>young researchers</span>
+    </p>
+  </section>
+
+  <div class="stats-band">
+    <div class="stats">
+      {stats.map((st) => (
+        <div class="stat">
+          <span class="stat-value"><span data-count={st.value} {...('next' in st ? after(st.next!) : {})}>{st.value}</span></span>
+          <span class="stat-label">{st.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  {nextWorkshop && (
+    <section class="section" aria-labelledby="next-h" data-last={nextWorkshop.end}>
+      <div class="section-head"><h2 id="next-h">Coming up</h2></div>
+      <a class="next-card next-ws" href={url(`workshops/${nextWorkshop.id}/`)}>
+        <span class="next-logo" style={`background:${nextWorkshop.logo_bg || '#fff'}`}><img src={url(nextWorkshop.logo)} alt="" /></span>
+        <span class="next-text">
+          <DateChip start={nextWorkshop.start} end={nextWorkshop.end} />
+          <span>
+            <span class="kicker">{nextWorkshop.title}</span>
+            <h3>{nextWorkshop.city}, {workshopWhen(nextWorkshop)}</h3>
+          </span>
+          <p>{nextWorkshop.summary}</p>
+          {nextDates.length > 0 && (
+            <ul class="next-dates" aria-label="Deadlines">
+              {nextDates.map((d) => (
+                <li data-last={d.iso} class:list={{ 'is-closed': d.iso! < today }}>
+                  <strong>{d.when}</strong> {d.title}{' '}
+                  {d.closes && <span class="pill gold" data-countdown hidden={!countdown(today, d.iso!)}>{countdown(today, d.iso!)}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </span>
+      </a>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="opp-h">
+    <div class="section-head">
+      <h2 id="opp-h">Open positions</h2>
+      <a class="more" href={url('opportunities/')}>All opportunities&nbsp;→</a>
+    </div>
+    <p class="lead" style="margin-top:-.25rem">
+      A curated list of open positions in both industry and academia, for early-career Operations Research scientists.
+    </p>
+    <ul class="opp-list cards" data-open-list="no-open-home" data-max="6">
+      {openOpportunities.map((o, i) => <OpportunityCard o={o} hidden={i >= (openOpportunities.length > 6 ? 5 : 6)} />)}
+      <li class="opp opp-share">
+        <a class="opp-link" href={site.opportunity_form} rel="noopener">
+          <span class="ic"><Icon name="email" /></span>
+          <strong class="opp-title">Do you have a position for a young OR researcher?</strong>
+          <span class="opp-where">PhD, postdoc, faculty, industry or internship: share it with the community.</span>
+          <span class="opp-when">Fill in the form&nbsp;→</span>
+        </a>
+      </li>
+    </ul>
+    <div class="callout" id="no-open-home" hidden={openOpportunities.length > 0}>
+      <Icon name="info" />
+      <div>
+        <p><strong>There are no open calls at the moment.</strong></p>
+        <p>New ones appear here as soon as they are shared. The past ones are in the <a href={url('opportunities/#archive')}>archive</a>. Do you have one for a young OR researcher? <a href={site.opportunity_form} rel="noopener">Share it with us</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ws-h">
+    <div class="section-head">
+      <h2 id="ws-h">Workshops</h2>
+      <a class="more" href={url('workshops/')}>All {workshops.length} editions&nbsp;→</a>
+    </div>
+    <p class="lead" style="margin-top:-.25rem">
+      Since the first edition, in Rome in 2017, a yearly occasion for PhD students and young researchers to meet,
+      exchange knowledge and present their work. Participation is free.
+    </p>
+    <div class="ws-grid" style="margin-top:1.2rem">
+      {latest.map((w) => <WorkshopCard w={w} />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="aw-h">
+    <div class="section-head">
+      <h2 id="aw-h">AIROYoung Dissertation Award</h2>
+      <a class="more" href={url('award/')}>Hall of fame&nbsp;→</a>
+    </div>
+    <p class="lead" style="margin-top:-.25rem">
+      Every year, the best doctoral thesis in Operations Research defended at an Italian university. The finalists
+      present their work at ODS, the annual conference of AIRO.
+    </p>
+    <ul class="winners">
+      {winners.map((e) => (
+        <li>
+          <a class="winner" href={url(`award/#ayda-${e.year}`)}>
+            <Face name={e.winner} photo={e.photo} class="winner-face" size={256} />
+            <span class="winner-text"><span class="kicker">{e.year}</span><strong>{e.winner}</strong><span>{e.affiliation}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="for-h">
+    <div class="section-head"><h2 id="for-h">For young researchers</h2></div>
+    <div class="aims">
+      <a class="aim" href={site.mailing_list} rel="noopener"><span class="ic"><Icon name="email" /></span><h3>Mailing list</h3><p>The main channel for talking with other members, organising initiatives and sharing information about Operations Research.</p></a>
+      <a class="aim" href={url('resources/')}><span class="ic"><Icon name="cap" /></span><h3>Resources</h3><p>Forums, tutorials, blogs and channels that can help students and young researchers in their scientific activity.</p></a>
+      <a class="aim" href={url('conferences/')}><span class="ic"><Icon name="calendar" /></span><h3>Conferences</h3><p>Conferences of interest to the Operations Research community. You can suggest one too.</p></a>
+      <a class="aim" href={url('interviews/')}><span class="ic"><Icon name="mic" /></span><h3>Interviews</h3><p>Stories of companies and AIROYoungers who met each other through our network.</p></a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="news-h">
+    <div class="section-head">
+      <h2 id="news-h">News</h2>
+      <a class="more" href={url('news/')}>All news&nbsp;→</a>
+    </div>
+    <NewsList items={news.slice(0, 4)} />
+  </section>
+
+  <section class="join-band" aria-labelledby="join-h">
+    <div>
+      <h2 id="join-h">Join AIROYoung</h2>
+      <p>AIRO members can join if they study in a field related to OR, if they got a PhD in such a field no more than five years ago, or if they are no more than 35 years old and have a strong interest in OR.</p>
+    </div>
+    <a class="btn btn-primary" href={url('about/#join')}>How to join <Icon name="arrow" /></a>
+  </section>
+</Base>

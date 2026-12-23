@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { resources, webinars, workshops, url, workshopYear, isExternal, formatDate } from '../lib/data';
+// Slides and recordings of the lectures at our workshops, taken from their data.
+const material = [...workshops]
+  .reverse()
+  .map((w) => ({
+    w,
+    talks: [...(w.plenaries || []), ...(w.joint?.lecturers || []), ...(w.joint?.tutorials || [])].filter((p) => p.slides?.length),
+    docs: (w.documents || []).filter((d) => /slides and videos|and videos/i.test(d.label)),
+  }))
+  .filter((g) => g.talks.length || g.docs.length);
+---
+<Base title="Resources" description="Useful resources for Operations Research practice: forums, tutorials, YouTube channels and blogs, and the slides of our PhD schools and plenary lectures.">
+  <header class="page-head">
+    <p class="eyebrow">Resources</p>
+    <h1>Useful resources for OR practice</h1>
+    <p>Seminars, tutorials and links that can help students and young researchers in their scientific activity.</p>
+  </header>
+
+  <div class="res-grid">
+    {resources.map((g) => (
+      <section class="card res" aria-labelledby={`res-${g.title.toLowerCase().replace(/\W+/g, '-')}`}>
+        <h2 id={`res-${g.title.toLowerCase().replace(/\W+/g, '-')}`}><span class="ic"><Icon name={g.icon} /></span>{g.title}</h2>
+        <ul>{g.items.map((i) => <li><a href={i.url} rel="noopener">{i.name}</a>{i.text && <span>{i.text}</span>}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+
+  {material.length > 0 && (
+    <section class="section" aria-labelledby="mat-h">
+      <div class="section-head"><h2 id="mat-h">From our workshops</h2></div>
+      <p class="lead" style="margin-top:-.25rem">Slides and recordings of the plenary lectures and of the PhD schools.</p>
+      {material.map(({ w, talks, docs }) => (
+        <div class="talks">
+          <h3><a href={url(`workshops/${w.id}/`)}>{w.city} {workshopYear(w)}</a></h3>
+          <ul>
+            {talks.map((p) => (
+              <li>
+                <span><strong>{p.title}</strong><small>{p.name}, {p.affiliation}</small></span>
+                <span class="talk-links">{p.slides!.map((s) => <a class="chip-btn" href={url(s.href)} rel={isExternal(s.href) ? 'noopener' : undefined}>{s.label}<span class="sr-only"> of {p.name}</span></a>)}</span>
+              </li>
+            ))}
+            {docs.map((d) => (
+              <li><span><strong>{d.label}</strong></span><span class="talk-links"><a class="chip-btn" href={url(d.href)} rel={isExternal(d.href) ? 'noopener' : undefined}>Open<span class="sr-only"> {d.label}</span></a></span></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )}
+
+  <section class="section" id="webinars" aria-labelledby="web-h">
+    <div class="section-head"><h2 id="web-h">Webinars</h2></div>
+    <p class="lead" style="margin-top:-.25rem">{webinars.intro}</p>
+    <div class="talks">
+      <ul>
+        {webinars.items.map((w) => (
+          <li>
+            <span><strong>{w.title}</strong><small>{w.speaker}, {formatDate(w.date)}{w.note && `. ${w.note}`}</small></span>
+            {w.video && <span class="talk-links"><a class="chip-btn" href={w.video} rel="noopener">Video<span class="sr-only"> of {w.speaker}</span></a></span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

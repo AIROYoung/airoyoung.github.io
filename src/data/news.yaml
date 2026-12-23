@@ -1,0 +1,89 @@
+# News, the most recent first. `link` is a page of this site or a full address.
+# In `text` you can use [links](https://…), **bold** and *italic*.
+- date: '2026-10-14'
+  title: The 11th workshop will be in Salerno
+  text: >-
+    See you on 22–24 February 2027 for the 11th AIROYoung Workshop, on *Cybersecurity, Disinformation Mitigation and
+    Emerging Challenges in Operations Research*. Participation is free.
+  link: workshops/salerno-2027/
+- date: '2026-09-10'
+  title: Francesca Da Ros wins the Dissertation Award 2026
+  text: >-
+    The 5th edition of the AIROYoung Dissertation Award goes to a thesis on metaheuristic optimization, defended at the
+    University of Udine and presented at ODS 2026 in Galzignano Terme.
+  link: award/#ayda-2026
+- date: '2026-06-03'
+  title: 'Call to organise the 11th workshop'
+  text: >-
+    AIROYoung is looking for a team and a city for its 2027 workshop. The call, the evaluation criteria and the submission
+    template are on the page of the [workshops](/workshops/#host).
+  link: workshops/#host
+- date: '2026-03-30'
+  title: Call for the Dissertation Award 2026
+  text: >-
+    The 5th edition of the award is open to doctoral theses in Operations Research defended at an Italian university
+    between 1 June 2025 and 31 May 2026.
+  link: award/#call
+- date: '2025-10-29'
+  title: 10th workshop and PhD School in Padua
+  text: >-
+    The 10th AIROYoung Workshop, *Optimization between determinism and uncertainty*, will be held at the University of
+    Padua in February 2026, together with a PhD School.
+  link: workshops/padua-2026/
+- date: '2025-09-04'
+  title: Andrea Brilli wins the Dissertation Award 2025
+  text: >-
+    The 4th edition of the AIROYoung Dissertation Award goes to a thesis on derivative-free optimization, defended at
+    Sapienza University of Rome. Congratulations also to the other finalists: Alberto Boggio Tomasaz, Davide Croci and
+    Daniele Patria.
+  link: award/#ayda-2025
+- date: '2025-05-30'
+  title: Call to organise the 10th workshop
+  text: >-
+    AIROYoung is looking for a team and a city for its 2026 workshop: see the
+    [call and the evaluation criteria](/assets/files/10AYW-call-evaluation-criteria.pdf).
+  link: workshops/#host
+- date: '2025-04-03'
+  title: Call for the Dissertation Award 2025
+  text: >-
+    The 4th edition of the award for the best doctoral thesis in Operations Research is open:
+    [read the call](/assets/files/AYDA-2025-call.pdf).
+  link: award/
+- date: '2024-11-20'
+  title: The 9th workshop will be in Pavia
+  text: >-
+    The 9th AIROYoung Workshop, *Shaping a Sustainable Future in the Era of Big Data*, will be held at the University of
+    Pavia on 26–28 February 2025.
+  link: workshops/pavia-2025/
+- date: '2024-09-12'
+  title: Alice Calamita wins the Dissertation Award 2024
+  text: >-
+    The 3rd edition of the AIROYoung Dissertation Award goes to a thesis on location problems for telecommunications,
+    defended at Sapienza University of Rome. The other finalists are Pierluigi Mansueto, Elena Rener and Roberto Maria
+    Rosati.
+  link: award/#ayda-2024
+- date: '2024-02-15'
+  title: A new board for AIROYoung
+  text: >-
+    Matteo Cosmi and Andrea Mancuso are the new coordinators, with Martina Doneda as treasurer, Sara Stoia and Marta
+    Leonina Tessitore as social media managers and Alessandro Druetto as web curator.
+  link: board/
+- date: '2023-11-20'
+  title: The 8th workshop will be in Rende
+  text: >-
+    The 8th AIROYoung Workshop will be held at the University of Calabria on 14–16 February 2024, on emerging
+    technologies for decision support systems and innovative optimization paradigms.
+  link: workshops/rende-2024/
+- date: '2023-09-07'
+  title: Riccardo Giusti wins the Dissertation Award 2023
+  text: >-
+    The 2nd edition of the AIROYoung Dissertation Award goes to a thesis on synchromodal logistics, defended at
+    Politecnico di Torino. The other finalists are Georgia Fargetta, Henri Lefebvre and Alberto Locatelli.
+  link: award/#ayda-2023
+- date: '2022-09-02'
+  title: Serena Fugaro wins the first Dissertation Award
+  text: >-
+    The first edition of the AIROYoung Dissertation Award goes to a thesis on static and dynamic combinatorial
+    problems, defended at the University of Naples Federico II. The other finalists are Anna Livia Croella, Daniel
+    Faccini and Matteo Lapucci.
+  link: award/#ayda-2022

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/data';
+---
+<Base title="Privacy" description="Privacy policy of the AIROYoung website.">
+  <header class="page-head">
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy policy</h1>
+  </header>
+  <div class="prose">
+    <p>AIROYoung does not collect any personal data of the visitors of this website. The site has no cookies, no analytics and no tracking. The choice between the light and the dark theme is saved only in your browser. Fonts are served from the site itself.</p>
+    <p>The website is a set of static pages built with <a href="https://astro.build" rel="noopener">Astro</a> and hosted on GitHub Pages. GitHub may log the IP addresses of visitors for security purposes; AIROYoung has no access to them. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>.</p>
+    <p>The forms linked from these pages (to share a position or a conference, to send an abstract or register for a workshop, to apply for the award) run on external services such as Google Forms and Jotform, and the mailing list is a Google group: their own privacy policies apply. What you write in a form is received by AIROYoung or by the organisers of the event. External websites linked from these pages have their own policies.</p>
+    {site.email && <p>To have your name, a photo or other personal data corrected or removed from this site, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>}
+    <p>AIROYoung is a chapter of AIRO, the Italian Operational Research Society. For any additional information about privacy, please refer to <a href="https://www.airo.org/privacy/" rel="noopener">www.airo.org/privacy</a>.</p>
+    <h2 lang="it">Versione italiana</h2>
+    <div lang="it">
+      <p>AIROYoung non raccoglie dati personali dei visitatori del sito. Il sito non usa cookie, strumenti di analisi o di tracciamento. La scelta tra tema chiaro e scuro è salvata solo nel tuo browser. I caratteri sono forniti dal sito stesso.</p>
+      <p>Il sito è composto da pagine statiche realizzate con Astro e ospitate su GitHub Pages. GitHub può registrare gli indirizzi IP dei visitatori per motivi di sicurezza; AIROYoung non vi ha accesso.</p>
+      <p>I moduli a cui rimandano queste pagine (per segnalare una posizione o una conferenza, inviare un abstract o iscriversi a un workshop, candidarsi al premio) si trovano su servizi esterni come Google Moduli e Jotform, e la mailing list è un gruppo Google: valgono le loro informative sulla privacy. Quello che scrivi in un modulo è ricevuto da AIROYoung o dagli organizzatori dell’evento.</p>
+      {site.email && <p>Per far correggere o togliere da questo sito il tuo nome, una foto o altri dati personali scrivi a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>}
+      <p>Per ogni altra necessità si rimanda alla pagina sulla privacy di AIRO: <a href="https://www.airo.org/privacy/" rel="noopener">www.airo.org/privacy</a>.</p>
+    </div>
+  </div>
+</Base>

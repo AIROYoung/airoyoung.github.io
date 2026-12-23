@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import OpportunityCard from '../../components/OpportunityCard.astro';
+import Icon from '../../components/Icon.astro';
+import { site, url } from '../../lib/data';
+import { opportunities, openOpportunities, closedOpportunities, GROUPS, NO_DEADLINE_DAYS } from '../../lib/opportunities';
+
+const years = [...new Set(closedOpportunities.map((o) => o.last.slice(0, 4)))];
+const byYear = years.map((year) => ({ year, items: closedOpportunities.filter((o) => o.last.startsWith(year)) }));
+const groups = GROUPS.map((g) => ({ ...g, n: opportunities.filter((o) => o.group === g.id).length }));
+---
+<Base title="Opportunities" description="Open positions for early-career researchers in Operations Research, in academia and industry: PhD, postdoc, faculty and industry jobs, shared by AIROYoung.">
+  <header class="page-head">
+    <p class="eyebrow">Opportunities</p>
+    <h1>Positions for young OR researchers</h1>
+    <p>
+      A curated list of open positions in academia and industry for early-career researchers in Operations Research.
+      Calls whose deadline has passed move to the archive by themselves.
+    </p>
+    <div class="btn-row" style="margin-top:1.2rem">
+      <a class="btn btn-primary" href={site.opportunity_form} rel="noopener">Share a position <Icon name="arrow" /></a>
+      <a class="btn btn-ghost" href={site.mailing_list} rel="noopener">Join the mailing list</a>
+    </div>
+  </header>
+
+  <div class="opp-filters" data-filters hidden>
+    <div class="chips" role="group" aria-label="Type of position">
+      <button type="button" class="chip" data-group="" aria-pressed="true">All <span>{opportunities.length}</span></button>
+      {groups.map((g) => <button type="button" class="chip" data-group={g.id} aria-pressed="false">{g.label} <span>{g.n}</span></button>)}
+    </div>
+    <label class="opp-search">
+      <span class="sr-only">Search by title, institution or place</span>
+      <input type="search" placeholder="Search title, institution, place" autocomplete="off" spellcheck="false" data-search />
+    </label>
+  </div>
+
+  <section class="section" style="margin-top:0" aria-labelledby="open-h">
+    <div class="section-head"><h2 id="open-h">Open now</h2></div>
+    <ul class="opp-list cards" data-opp-open data-open-list="no-open">
+      {openOpportunities.map((o) => <OpportunityCard o={o} />)}
+    </ul>
+    <div class="callout" id="no-open" hidden={openOpportunities.length > 0}>
+      <Icon name="info" />
+      <div>
+        <p><strong>There are no open calls at the moment.</strong></p>
+        <p>Do you have a position for a young OR researcher? <a href={site.opportunity_form} rel="noopener">Fill in the form</a> or write to the <a href={site.mailing_list} rel="noopener">mailing list</a>, and we will share it here.</p>
+      </div>
+    </div>
+    <p class="muted" data-none-open hidden>No open call matches your search. Have a look at the archive below.</p>
+  </section>
+
+  <section class="section" id="archive" aria-labelledby="arch-h">
+    <div class="section-head"><h2 id="arch-h">Archive</h2></div>
+    <p class="lead" style="margin-top:-.25rem">
+      Past calls, by the year in which they closed. Calls without a deadline are archived {NO_DEADLINE_DAYS} days after they were posted.
+    </p>
+    <div data-opp-archive>
+      {byYear.map(({ year, items }) => (
+        <details class="archive" data-year={year}>
+          <summary data-n={items.length}><span data-year-label>{year}</span></summary>
+          <ul class="opp-list rows">{items.map((o) => <OpportunityCard o={o} />)}</ul>
+        </details>
+      ))}
+    </div>
+    <p class="muted" data-none-archive hidden>No past call matches your search.</p>
+    <template id="archive-year">
+      <details class="archive">
+        <summary data-n="1"><span data-year-label></span></summary>
+        <ul class="opp-list rows"></ul>
+      </details>
+    </template>
+  </section>
+
+  <script>
+    // Filters by type and by text, on the open calls and on the archive. The choice is kept in
+    // the address (#archive stays valid), so that a filtered list can be shared: ?type=phd&q=rome
+    const box = document.querySelector<HTMLElement>('[data-filters]')!;
+    const chips = Array.from(box.querySelectorAll<HTMLButtonElement>('.chip'));
+    const input = box.querySelector<HTMLInputElement>('[data-search]')!;
+    const params = new URLSearchParams(location.search);
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    let group = chips.some((c) => c.dataset.group === params.get('type')) ? params.get('type')! : '';
+    input.value = params.get('q') || '';
+    box.hidden = false;
+
+    const wasOpen = new Map<HTMLDetailsElement, boolean>();
+    function apply() {
+      const words = norm(input.value).split(/\s+/).filter(Boolean);
+      const active = Boolean(group || words.length);
+      const match = (el: HTMLElement) => (!group || el.dataset.group === group) && words.every((w) => norm(el.dataset.text || '').includes(w));
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.group === group)));
+
+      let open = 0;
+      document.querySelectorAll<HTMLElement>('[data-opp-open] .opp').forEach((el) => {
+        const ok = match(el);
+        el.hidden = !ok;
+        if (ok) open++;
+      });
+      const some = document.querySelectorAll('[data-opp-open] .opp').length > 0;
+      document.querySelector<HTMLElement>('[data-none-open]')!.hidden = !some || open > 0;
+
+      let past = 0;
+      document.querySelectorAll<HTMLDetailsElement>('[data-opp-archive] details').forEach((d) => {
+        let n = 0;
+        d.querySelectorAll<HTMLElement>('.opp').forEach((el) => {
+          const ok = match(el);
+          el.hidden = !ok;
+          if (ok) n++;
+        });
+        past += n;
+        d.hidden = n === 0;
+        d.querySelector('summary')!.dataset.n = String(n);
+        // While a filter is on, the years with a result are open; then they go back as they were.
+        if (active && !wasOpen.has(d)) { wasOpen.set(d, d.open); d.open = true; }
+        if (!active && wasOpen.has(d)) { d.open = wasOpen.get(d)!; wasOpen.delete(d); }
+      });
+      document.querySelector<HTMLElement>('[data-none-archive]')!.hidden = past > 0;
+
+      const p = new URLSearchParams(location.search);
+      group ? p.set('type', group) : p.delete('type');
+      input.value.trim() ? p.set('q', input.value.trim()) : p.delete('q');
+      const q = p.toString();
+      try {
+        history.replaceState(null, '', location.pathname + (q ? `?${q}` : '') + location.hash);
+      } catch {} // some previews do not allow it: the filters work anyway
+    }
+    chips.forEach((c) => c.addEventListener('click', () => { group = c.dataset.group!; apply(); }));
+    input.addEventListener('input', apply);
+    // Links to the archive open the most recent year.
+    const openArchive = () => {
+      if (location.hash === '#archive') document.querySelector<HTMLDetailsElement>('[data-opp-archive] details')?.setAttribute('open', '');
+    };
+    addEventListener('hashchange', openArchive);
+    openArchive();
+    apply();
+    document.addEventListener('expiry:done', () => { openArchive(); apply(); }); // calls that expired since the last build
+  </script>
+</Base>

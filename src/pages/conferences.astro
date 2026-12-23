@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import DateChip from '../components/DateChip.astro';
+import { conferences, site, url, inlineMd, formatRange } from '../lib/data';
+const upcoming = conferences.filter((c) => c.upcoming);
+const past = conferences.filter((c) => !c.upcoming);
+const where = (c: (typeof conferences)[number]) => [c.venue, c.city, c.country].filter((x, i, a) => x && !a.slice(0, i).some((y) => y && y.includes(x))).join(', ');
+---
+<Base title="Conferences" description="Conferences of interest to the Operations Research community, collected by AIROYoung.">
+  <header class="page-head">
+    <p class="eyebrow">Conferences</p>
+    <h1>Conferences for the OR community</h1>
+    <p>
+      Conferences of interest to the Operations Research community. For the events organised by the chapter,
+      see our <a href={url('workshops/')}>workshops</a>.
+    </p>
+    <div class="btn-row" style="margin-top:1.2rem">
+      <a class="btn btn-primary" href={site.conference_form} rel="noopener">Suggest a conference <Icon name="arrow" /></a>
+    </div>
+  </header>
+
+  <section class="section" style="margin-top:0" aria-labelledby="up-h">
+    <div class="section-head"><h2 id="up-h">Upcoming</h2></div>
+    <ul class="conf-list" data-open-list="no-conf">
+      {upcoming.map((c) => (
+        <li class="conf" data-last={c.end}>
+          <DateChip start={c.start} end={c.end} />
+          <div>
+            <h3>{c.url ? <a href={c.url} rel="noopener">{c.title}</a> : c.title}{c.airo && <span class="pill">AIRO conference</span>}</h3>
+            <p class="conf-where">{formatRange(c.start, c.end)} · {where(c)}</p>
+            {c.text && <p set:html={inlineMd(c.text)} />}
+            {c.more && <details class="hof-more"><summary>More details</summary><p set:html={inlineMd(c.more)} /></details>}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="callout" id="no-conf" hidden={upcoming.length > 0}>
+      <Icon name="info" />
+      <div>
+        <p><strong>No upcoming conference is listed at the moment.</strong></p>
+        <p>Do you know one of interest to young OR researchers? <a href={site.conference_form} rel="noopener">Fill in the form</a> or write to the <a href={site.mailing_list} rel="noopener">mailing list</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="past-h">
+    <div class="section-head"><h2 id="past-h">Past conferences</h2></div>
+    <ul class="conf-list past">
+      {past.map((c) => (
+        <li class="conf">
+          <DateChip start={c.start} end={c.end} />
+          <div>
+            <h3>{c.url ? <a href={c.url} rel="noopener">{c.title}</a> : c.title}{c.airo && <span class="pill">AIRO conference</span>}</h3>
+            <p class="conf-where">{formatRange(c.start, c.end)} · {where(c)}</p>
+            {c.text && <p set:html={inlineMd(c.text)} />}
+            {c.more && <details class="hof-more"><summary>More details</summary><p set:html={inlineMd(c.more)} /></details>}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="after-list">The conferences advertised on the previous website until June 2023 are kept in the <a href="https://web.archive.org/web/20230604134000/https://www.airoyoung.org/conferences/index" rel="noopener">Internet Archive</a>.</p>
+  </section>
+</Base>

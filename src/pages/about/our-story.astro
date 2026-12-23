@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../lib/data';
+import { Content, frontmatter as f } from '../../content/stories/our-story.md';
+---
+<Base title="Our story" description={f.summary}>
+  <article class="article">
+    <header class="page-head">
+      <p class="crumbs-plain"><a href={url('about/')}>About us</a> / Our story</p>
+      <h1>{f.title}</h1>
+      <p>By {f.authors}, 2020</p>
+      <p class="byline">First published in <a href="https://doi.org/10.1007/s43069-020-00019-y" rel="noopener">SN Operations Research Forum 1, 15 (2020)</a>, © 2020 Springer Nature Switzerland AG.</p>
+    </header>
+    <div class="prose"><Content /></div>
+    <aside class="card read-more">
+      <h2>Read more</h2>
+      <ul class="doc-list">
+        <li><a class="doc-link" href="https://www.informs.org/Publications/OR-MS-Tomorrow/Modeling-a-Community-of-Young-Researchers-On-the-Origins-of-AIROYoung" rel="noopener"><Icon name="file" />“Modeling a Community of Young Researchers: On the Origins of AIROYoung”, OR/MS Tomorrow, 2026</a></li>
+        <li><a class="doc-link" href="https://doi.org/10.1007/s43069-020-00031-2" rel="noopener"><Icon name="file" />“How to Organize an OR Workshop: the AIROYoung Experience”, Operations Research Forum, open access</a></li>
+      </ul>
+    </aside>
+  </article>
+</Base>

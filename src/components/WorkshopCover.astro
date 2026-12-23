@@ -1,0 +1,12 @@
+---
+// Cover of a workshop: its official logo, on the background colour of the logo itself.
+import { url, type Workshop } from '../lib/data';
+interface Props {
+  w: Workshop;
+  eager?: boolean;
+}
+const { w, eager = false } = Astro.props;
+---
+<div class:list={['ws-cover', { full: w.logo_full }]} style={`background:${w.logo_bg || '#ffffff'}`}>
+  <img src={url(w.cover || w.logo)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</div>

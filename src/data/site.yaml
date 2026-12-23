@@ -1,0 +1,68 @@
+# General information, links and partners of AIROYoung.
+name: AIROYoung
+tagline: The Young Researchers Chapter of AIRO, the Italian Operational Research Society
+description: >-
+  The Young Researchers Chapter of AIRO, the Italian Operational Research Society:
+  a yearly workshop, a thesis award, open positions and a community.
+
+# Contact address of the chapter: it appears in the footer and in the pages that say how to write to us.
+email: airo.young.researchers@gmail.com
+
+mailing_list: https://groups.google.com/g/airo-young
+opportunity_form: https://docs.google.com/forms/d/e/1FAIpQLSePe5rlvPlfesN2drexh1t0yiXh25In6nOm5cUsZX_wI0adXw/viewform
+conference_form: https://docs.google.com/forms/d/e/1FAIpQLSd7M3NjGEBrpnEw43XOwuTXkGvxZQifsQk-aJuKSoAV2IeW_Q/viewform
+
+airo_url: https://www.airo.org/en/associazione-italiana-di-ricerca-operativa-english/
+airo_member_url: https://www.airo.org/en/become-an-airo-member/
+
+links:
+  linkedin: https://www.linkedin.com/in/airo-young-2bb84234b
+  x: https://x.com/AIROYoung
+
+# To become a member you have to be a member of AIRO and fulfil any of these conditions.
+membership:
+  - Be enrolled in a Bachelor’s, Master’s or PhD programme in a field related to OR
+  - Have obtained your PhD in a field related to OR no more than five years ago
+  - Be no more than 35 years old and have a strong interest in OR
+
+partners:
+  - src: /assets/images/partners/airo.webp
+    alt: AIRO, Italian Operational Research Society
+    url: https://www.airo.org/en/associazione-italiana-di-ricerca-operativa-english/
+  - src: /assets/images/partners/euro.webp
+    alt: EURO, Association of European Operational Research Societies
+    url: https://www.euro-online.org/web/pages/1/home
+  - src: /assets/images/partners/smds.webp
+    alt: Master in Data Intelligence & Strategie Decisionali, Sapienza University of Rome
+    url: https://www.uniroma1.it/it/offerta-formativa/master/2026/data-intelligence-e-strategie-decisionali
+  - src: /assets/images/partners/or-unibo.webp
+    alt: OR@Unibo, Operations Research group of the University of Bologna
+    dark: true # white logo: shown on a dark tile
+    url: https://site.unibo.it/operations-research/en
+
+# Activity reports of the chapter, most recent first.
+reports:
+  - label: '2023'
+    text: Our main activities in 2023 and a preview of upcoming activities.
+    url: https://drive.google.com/file/d/1hODU-T52XlfYnFDC8kAmfxRkwjaDXbr1/view
+  - label: '2022'
+    text: Our main activities in 2022.
+    url: https://drive.google.com/file/d/1iDRmTCbJBCFDXvDbTfJVu4G4z8Ta6FSC/view?usp=sharing
+  - label: '2021'
+    text: Our main activities in 2021.
+    url: https://drive.google.com/file/d/1EbuhiAjAwRr_eTU3SFSsDqKTOeAxasmP/view?usp=sharing
+  - label: '2020'
+    text: Our main activities in 2020.
+    url: https://drive.google.com/file/d/1llbJ0mb2oYZfLQa-m_XSKpe8nMlZKSWE/view?usp=sharing
+  - label: '2019'
+    text: Our main activities in 2019 (in Italian).
+    url: https://drive.google.com/file/d/14JkoA3XMW7p5v3-fJzJnzcZmJJM3bHb1/view?usp=sharing
+  - label: 2016–18
+    text: The Summer 2018 newsletter, with a report of our activities and the balance sheet of the section (in Italian).
+    url: https://docs.google.com/document/d/1ReRJ_jBvEbi7lmioRKcZRetnbo6ikG-brBjdndGmw_8/edit?usp=sharing
+
+# Documents of the calls to host the workshop (Workshops page), the most recent first.
+hosting_calls:
+  - { label: '11th workshop (June 2026): call, evaluation criteria and submission template (Word)', href: /assets/files/11AYW-call-evaluation-criteria-submission-template.docx }
+  - { label: '10th workshop (May 2025): call and evaluation criteria (PDF)', href: /assets/files/10AYW-call-evaluation-criteria.pdf }
+  - { label: '10th workshop (May 2025): submission template (Word)', href: /assets/files/10AYW-submission-template.docx }

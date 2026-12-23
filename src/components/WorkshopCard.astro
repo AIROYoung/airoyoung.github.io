@@ -1,0 +1,17 @@
+---
+import WorkshopCover from './WorkshopCover.astro';
+import { url, workshopWhen, workshopYear, ordinal, comingLabel, type Workshop } from '../lib/data';
+interface Props {
+  w: Workshop;
+}
+const { w } = Astro.props;
+---
+<a class:list={['ws-card', { 'is-next': w.upcoming }]} href={url(`workshops/${w.id}/`)} data-last={w.upcoming ? w.end : undefined}>
+  <WorkshopCover w={w} />
+  <div class="ws-body">
+    <span class="ws-num">{w.upcoming && <span class="when-open">{comingLabel(w)} · </span>}{ordinal(w.number)} workshop</span>
+    <h3>{w.city} {workshopYear(w)}</h3>
+    <span class="ws-when">{workshopWhen(w)}</span>
+    <p>{w.theme}</p>
+  </div>
+</a>
