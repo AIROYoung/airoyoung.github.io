@@ -1,37 +1,38 @@
 # The boards of AIROYoung, the current one first, and the founders of the chapter.
 # To start a new board, copy the first block, change the years and the people, and leave the
 # old one below: the page shows the first block as the current board, the others as past boards.
-# scholar: the address of the Google Scholar profile, shown on the cards of the current board; leave it out if there is none.
+# url: the page that opens with a click on the person (Google Scholar, ResearchGate or a personal website); leave it out if
+# there is none. Who is in more than one list has the address in each of them.
 intro: >-
   AIROYoung is run by a board of early-career researchers: two coordinators, a treasurer, two social media managers and
   a web curator.
 boards:
   - years: 2024–2027
     members:
-      - { name: Matteo Cosmi, affiliation: University of Luxembourg, role: Coordinator, photo: /assets/images/board/matteo-cosmi.webp, scholar: 'https://scholar.google.com/citations?user=fir2UTkAAAAJ' }
-      - { name: Andrea Mancuso, affiliation: University of Naples Federico II, role: Coordinator, photo: /assets/images/board/andrea-mancuso.webp, scholar: 'https://scholar.google.com/citations?user=yb3uVecAAAAJ' }
-      - { name: Martina Doneda, affiliation: University of Bergamo, role: Treasurer, photo: /assets/images/board/martina-doneda.webp, scholar: 'https://scholar.google.com/citations?user=sbnofjMAAAAJ' }
+      - { name: Matteo Cosmi, affiliation: University of Luxembourg, role: Coordinator, photo: /assets/images/board/matteo-cosmi.webp, url: 'https://scholar.google.com/citations?user=fir2UTkAAAAJ' }
+      - { name: Andrea Mancuso, affiliation: University of Naples Federico II, role: Coordinator, photo: /assets/images/board/andrea-mancuso.webp, url: 'https://scholar.google.com/citations?user=yb3uVecAAAAJ' }
+      - { name: Martina Doneda, affiliation: University of Bergamo, role: Treasurer, photo: /assets/images/board/martina-doneda.webp, url: 'https://scholar.google.com/citations?user=sbnofjMAAAAJ' }
       - { name: Sara Stoia, affiliation: University of Calabria, role: Social Media Manager, photo: /assets/images/board/sara-stoia.webp }
-      - { name: Marta Leonina Tessitore, affiliation: Roma Tre University, role: Social Media Manager, photo: /assets/images/board/marta-leonina-tessitore.webp, scholar: 'https://scholar.google.com/citations?user=-JXR49QAAAAJ' }
-      - { name: Alessandro Druetto, affiliation: University of Turin, role: Web Curator, photo: /assets/images/board/alessandro-druetto.webp }
+      - { name: Marta Leonina Tessitore, affiliation: Roma Tre University, role: Social Media Manager, photo: /assets/images/board/marta-leonina-tessitore.webp, url: 'https://scholar.google.com/citations?user=-JXR49QAAAAJ' }
+      - { name: Alessandro Druetto, affiliation: University of Turin, role: Web Curator, photo: /assets/images/board/alessandro-druetto.webp, url: 'https://www.researchgate.net/profile/Alessandro-Druetto' }
   - years: 2021–2024
     members:
-      - { name: Lorenzo Peirano, role: Coordinator, photo: /assets/images/board/lorenzo-peirano.webp }
-      - { name: Alice Raffaele, role: Coordinator, photo: /assets/images/board/alice-raffaele.webp }
+      - { name: Lorenzo Peirano, role: Coordinator, photo: /assets/images/board/lorenzo-peirano.webp, url: 'https://scholar.google.com/citations?user=jXdQj74AAAAJ' }
+      - { name: Alice Raffaele, role: Coordinator, photo: /assets/images/board/alice-raffaele.webp, url: 'https://scholar.google.com/citations?user=v5U6Aq0AAAAJ' }
       - { name: Veronica Dal Sasso, role: Treasurer, photo: /assets/images/board/veronica-dal-sasso.webp }
-      - { name: Serena Fugaro, role: Social Media Manager, photo: /assets/images/board/serena-fugaro.webp }
-      - { name: Giusy Macrina, role: Social Media Manager, photo: /assets/images/board/giusy-macrina.webp }
-      - { name: Michele Barbato, role: Web Curator, photo: /assets/images/board/michele-barbato.webp }
+      - { name: Serena Fugaro, role: Social Media Manager, photo: /assets/images/board/serena-fugaro.webp, url: 'https://scholar.google.com/citations?user=z8Xe0CMAAAAJ' }
+      - { name: Giusy Macrina, role: Social Media Manager, photo: /assets/images/board/giusy-macrina.webp, url: 'https://scholar.google.com/citations?user=7iP90q0AAAAJ' }
+      - { name: Michele Barbato, role: Web Curator, photo: /assets/images/board/michele-barbato.webp, url: 'https://scholar.google.com/citations?user=cntTAn0AAAAJ' }
   - years: 2018–2021
     members:
-      - { name: Lavinia Amorosi, role: Coordinator, photo: /assets/images/board/lavinia-amorosi.webp }
-      - { name: Martina Fischetti, role: Coordinator, photo: /assets/images/board/martina-fischetti.webp }
-      - { name: Valentina Morandi, role: Treasurer, photo: /assets/images/board/valentina-morandi.webp }
-      - { name: Serena Fugaro, role: Social Media Manager, photo: /assets/images/board/serena-fugaro.webp }
-      - { name: Alice Raffaele, role: Social Media Manager, photo: /assets/images/board/alice-raffaele.webp }
+      - { name: Lavinia Amorosi, role: Coordinator, photo: /assets/images/board/lavinia-amorosi.webp, url: 'https://scholar.google.com/citations?user=99C8NaQAAAAJ' }
+      - { name: Martina Fischetti, role: Coordinator, photo: /assets/images/board/martina-fischetti.webp, url: 'https://scholar.google.com/citations?user=gUhWLEwAAAAJ' }
+      - { name: Valentina Morandi, role: Treasurer, photo: /assets/images/board/valentina-morandi.webp, url: 'https://scholar.google.com/citations?user=lrmwiRcAAAAJ' }
+      - { name: Serena Fugaro, role: Social Media Manager, photo: /assets/images/board/serena-fugaro.webp, url: 'https://scholar.google.com/citations?user=z8Xe0CMAAAAJ' }
+      - { name: Alice Raffaele, role: Social Media Manager, photo: /assets/images/board/alice-raffaele.webp, url: 'https://scholar.google.com/citations?user=v5U6Aq0AAAAJ' }
 
 founders:
-  - { name: Alberto Santini, photo: /assets/images/board/alberto-santini.webp }
-  - { name: Lavinia Amorosi, photo: /assets/images/board/lavinia-amorosi.webp }
-  - { name: Martina Fischetti, photo: /assets/images/board/martina-fischetti.webp }
+  - { name: Alberto Santini, photo: /assets/images/board/alberto-santini.webp, url: 'https://scholar.google.com/citations?user=4y_0xGoAAAAJ' }
+  - { name: Lavinia Amorosi, photo: /assets/images/board/lavinia-amorosi.webp, url: 'https://scholar.google.com/citations?user=99C8NaQAAAAJ' }
+  - { name: Martina Fischetti, photo: /assets/images/board/martina-fischetti.webp, url: 'https://scholar.google.com/citations?user=gUhWLEwAAAAJ' }
   - { name: Veronica Dal Sasso, photo: /assets/images/board/veronica-dal-sasso.webp }

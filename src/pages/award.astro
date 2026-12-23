@@ -46,7 +46,7 @@ const first = award.editions[award.editions.length - 1];
       {award.editions.map((e) => (
         <article class="hof-item photo-set" id={`ayda-${e.year}`}>
           {e.photo
-            ? <a class="hof-photo" href={url(e.photo)} data-zoom><img src={url(e.photo)} alt={e.photo_alt || ''} loading="lazy" decoding="async" /></a>
+            ? <a class="hof-photo" href={url(e.photo)} data-zoom><img src={url(e.photo)} alt={e.photo_alt || ''} loading="lazy" decoding="async" style={e.photo_position && `object-position:${e.photo_position}`} /></a>
             : <div class="hof-photo"><Face name={e.winner} class="winner-face" /></div>}
           <div class="hof-text">
             <p class="kicker">AYDA {e.year} · {ordinal(e.edition)} edition</p>

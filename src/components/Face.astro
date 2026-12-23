@@ -6,9 +6,10 @@ interface Props {
   photo?: string;
   class?: string;
   size?: number;
+  position?: string; // CSS object-position
 }
-const { name, photo, class: cls = 'ph', size = 96 } = Astro.props;
+const { name, photo, class: cls = 'ph', size = 96, position } = Astro.props;
 ---
 {photo
-  ? <img class={cls} src={url(photo)} alt="" width={size} height={size} loading="lazy" decoding="async" />
+  ? <img class={cls} src={url(photo)} alt="" width={size} height={size} loading="lazy" decoding="async" style={position && `object-position:${position}`} />
   : <span class={cls} aria-hidden="true">{initials(name)}</span>}

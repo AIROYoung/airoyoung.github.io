@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Face from '../components/Face.astro';
-import Icon from '../components/Icon.astro';
 import { board, site, url } from '../lib/data';
 
 const [current, ...past] = board.boards;
+/** Where a click on the person goes: the tooltip of the link, read by screen readers too. */
+const where = (u: string) => (/\/\/scholar\.google\./.test(u) ? 'Google Scholar' : /researchgate\.net\//.test(u) ? 'ResearchGate' : 'Website');
 ---
 <Base title="Board" description="The board of AIROYoung, the past boards and the founders of the chapter.">
   <header class="page-head">
@@ -20,12 +21,11 @@ const [current, ...past] = board.boards;
     <div class="section-head"><h2 id="now-h">Board {current.years}</h2></div>
     <div class="people">
       {current.members.map((m) => (
-        <article class="person">
+        <article class:list={['person', { linked: m.url }]}>
           <span class="ph"><Face name={m.name} photo={m.photo} class="ph-in" size={112} /></span>
-          <div class="person-name">{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}</div>
+          <div class="person-name">{m.url ? <a class="card-link" href={m.url} rel="noopener" title={where(m.url)}>{m.name}</a> : m.name}</div>
           {m.role && <div class="person-role">{m.role}</div>}
           {m.affiliation && <div class="person-aff">{m.affiliation}</div>}
-          {m.scholar && <a class="person-link" href={m.scholar} rel="noopener" aria-label={`Google Scholar profile of ${m.name}`}><Icon name="scholar" />Google Scholar</a>}
         </article>
       ))}
     </div>
@@ -36,9 +36,9 @@ const [current, ...past] = board.boards;
       <div class="section-head"><h2>Board {b.years}</h2></div>
       <ul class="people-row">
         {b.members.map((m) => (
-          <li>
+          <li class:list={[{ linked: m.url }]}>
             <Face name={m.name} photo={m.photo} class="av-lg" size={64} />
-            <span><strong>{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}</strong><small>{m.role}</small></span>
+            <span><strong>{m.url ? <a class="card-link" href={m.url} rel="noopener" title={where(m.url)}>{m.name}</a> : m.name}</strong><small>{m.role}</small></span>
           </li>
         ))}
       </ul>
@@ -49,9 +49,9 @@ const [current, ...past] = board.boards;
     <div class="section-head"><h2 id="founders-h">Founders</h2><a class="more" href={url('about/our-story/')}>Read our story&nbsp;→</a></div>
     <ul class="people-row">
       {board.founders.map((m) => (
-        <li>
+        <li class:list={[{ linked: m.url }]}>
           <Face name={m.name} photo={m.photo} class="av-lg" size={64} />
-          <span><strong>{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}</strong><small>Founder</small></span>
+          <span><strong>{m.url ? <a class="card-link" href={m.url} rel="noopener" title={where(m.url)}>{m.name}</a> : m.name}</strong><small>Founder</small></span>
         </li>
       ))}
     </ul>

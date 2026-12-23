@@ -162,7 +162,7 @@ const jsonld = {
       {winners.map((e) => (
         <li>
           <a class="winner" href={url(`award/#ayda-${e.year}`)}>
-            <Face name={e.winner} photo={e.photo} class="winner-face" size={256} />
+            <Face name={e.winner} photo={e.photo} position={e.photo_position} class="winner-face" size={256} />
             <span class="winner-text"><span class="kicker">{e.year}</span><strong>{e.winner}</strong><span>{e.affiliation}</span></span>
           </a>
         </li>

@@ -38,7 +38,7 @@ calls:
 
 editions:
   # finalists_label replaces the words "The other finalists": here, the speakers of the award session of ODS 2026.
-  # To add when available: photo, group_photo, report and scores.
+  # To add when available: a larger photo of the winner, group_photo, report and scores.
   - year: 2026
     edition: 5
     winner: Francesca Da Ros
@@ -46,6 +46,9 @@ editions:
     thesis: 'Chronicles on Metaheuristic Optimization: Components, Applications, and Large Language Models'
     thesis_url: https://air.uniud.it/handle/11390/1333045
     supervisors: Luca Di Gaspero
+    photo: /assets/images/ayda/2026-winner.webp
+    photo_alt: Francesca Da Ros with the certificate of the AYDA 2026
+    photo_position: top # the photo is cropped to a square: this keeps its top
     text:
       - >-
         Announced on 10 September 2026 at [ODS 2026](https://www.airoconference.it/ods2026/), in Galzignano Terme. Read the news of the
